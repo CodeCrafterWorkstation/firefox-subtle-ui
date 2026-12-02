@@ -1,11 +1,11 @@
-# Firefox Custom Theme (Vivaldi-Inspired)
+# Firefox Custom Theme (Phosphor Icons - Light)
 
-A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact, Vivaldi-inspired UI design with customized tab dimensions, toolbar styling, and custom SVG icons.
+A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI design with Phosphor Icons in Light stroke weight (`stroke-width="1.5"`) for all icons (both custom UI icons and original Mozilla/branding icons).
 
 ## Features
 - **Compact & Modern UI**: Tailored tab heights, custom styling, and clean panel appearance.
-- **Custom SVG Icons**: Customized navigation and panel icons (Back, Forward, Stop, Reload, Home, NewTab, PanelToggle, Bookmarks, History, Logo).
-- **Custom UserContent**: Tailored styling for internal pages via `userContent.css`.
+- **Phosphor Icons (Light)**: All toolbar, navigation, sidebar, bookmark, history, new tab, star, and menu icons have been replaced with Phosphor Icons in Light stroke weight.
+- **Custom UserContent**: Tailored styling and Phosphor branding for internal pages via `userContent.css`.
 
 ## Installation & Setup
 

@@ -309,30 +309,40 @@ textarea,
 #back-button .toolbarbutton-icon {
     width: 28px !important;
     height: 28px !important;
+    content: url("icons/Back.svg") !important;
+    list-style-image: url("icons/Back.svg") !important;
     background-image: url("icons/Back.svg") !important;
 }
 
 #forward-button .toolbarbutton-icon {
     width: 28px !important;
     height: 28px !important;
+    content: url("icons/Forward.svg") !important;
+    list-style-image: url("icons/Forward.svg") !important;
     background-image: url("icons/Forward.svg") !important;
 }
 
 #reload-button .toolbarbutton-icon {
     width: 19px !important;
     height: 19px !important;
+    content: url("icons/Reload.svg") !important;
+    list-style-image: url("icons/Reload.svg") !important;
     background-image: url("icons/Reload.svg") !important;
 }
 
 #stop-button .toolbarbutton-icon {
     width: 19px !important;
     height: 19px !important;
+    content: url("icons/Stop.svg") !important;
+    list-style-image: url("icons/Stop.svg") !important;
     background-image: url("icons/Stop.svg") !important;
 }
 
 #home-button .toolbarbutton-icon {
     width: 20px !important;
     height: 20px !important;
+    content: url("icons/Home.svg") !important;
+    list-style-image: url("icons/Home.svg") !important;
     background-image: url("icons/Home.svg") !important;
 }
 
@@ -346,6 +356,8 @@ textarea,
     height: 28px !important;
     min-width: 28px !important;
     min-height: 28px !important;
+    content: url("icons/PanelToggle.svg") !important;
+    list-style-image: url("icons/PanelToggle.svg") !important;
     background-image: url("icons/PanelToggle.svg") !important;
     display: block !important;
     visibility: visible !important;
@@ -367,6 +379,8 @@ textarea,
 #tabs-newtab-button .toolbarbutton-icon {
     width: 18px !important;
     height: 18px !important;
+    content: url("icons/NewTab.svg") !important;
+    list-style-image: url("icons/NewTab.svg") !important;
     background-image: url("icons/NewTab.svg") !important;
 }
 
@@ -376,13 +390,40 @@ textarea,
     height: 18px !important;
 }
 
+:root {
+    --phosphor-bookmark-simple-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23363636'><path d='M184,34H72A14,14,0,0,0,58,48V224a6,6,0,0,0,9.18,5.09l60.81-38,60.83,38A6,6,0,0,0,198,224V48A14,14,0,0,0,184,34Zm2,179.17-54.83-34.26a6,6,0,0,0-6.36,0L70,213.17V48a2,2,0,0,1,2-2H184a2,2,0,0,1,2,2Z'/></svg>");
+}
+
 #sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-header #sidebar-icon,
-#sidebar-switcher-target[favicontype="bookmarks"] .toolbarbutton-icon {
-    background-image: url("icons/PanelBookmarks.svg") !important;
+#sidebar-box[sidebarcommand="bookmarks"] #sidebar-header #sidebar-icon,
+#sidebar-switcher-target[favicontype="bookmarks"] .toolbarbutton-icon,
+#sidebar-switcher-target[sidebarcommand="viewBookmarksSidebar"] .toolbarbutton-icon,
+#sidebar-switcher-target[sidebarcommand="bookmarks"] .toolbarbutton-icon,
+#sidebar-switcher-bookmarks .toolbarbutton-icon,
+.subviewbutton[shortcut="bookmarks-sidebar-shortcut"] .menu-iconic-icon,
+#bookmarks-menu-button .toolbarbutton-icon,
+#BMB_bookmarksShowSidebar .menu-iconic-icon,
+[data-sidebar-command="viewBookmarksSidebar"] .toolbarbutton-icon,
+[data-sidebar-command="bookmarks"] .toolbarbutton-icon,
+#sidebar-header #sidebar-icon {
+    content: var(--phosphor-bookmark-simple-icon) !important;
+    list-style-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-image: var(--phosphor-bookmark-simple-icon) !important;
+    -webkit-mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    mask-image: var(--phosphor-bookmark-simple-icon) !important;
 }
 
 #sidebar-box[sidebarcommand="viewHistorySidebar"] #sidebar-header #sidebar-icon,
-#sidebar-switcher-target[favicontype="history"] .toolbarbutton-icon {
+#sidebar-box[sidebarcommand="history"] #sidebar-header #sidebar-icon,
+#sidebar-switcher-target[favicontype="history"] .toolbarbutton-icon,
+#sidebar-switcher-target[sidebarcommand="viewHistorySidebar"] .toolbarbutton-icon,
+#sidebar-switcher-target[sidebarcommand="history"] .toolbarbutton-icon,
+#sidebar-switcher-history .toolbarbutton-icon,
+.subviewbutton[shortcut="history-sidebar-shortcut"] .menu-iconic-icon,
+[data-sidebar-command="viewHistorySidebar"] .toolbarbutton-icon,
+[data-sidebar-command="history"] .toolbarbutton-icon {
+    content: url("icons/PanelHistory.svg") !important;
+    list-style-image: url("icons/PanelHistory.svg") !important;
     background-image: url("icons/PanelHistory.svg") !important;
 }
 
@@ -402,12 +443,14 @@ textarea,
     --urlbar-toolbar-height: 35px !important;
 }
 
-/* Favoriten-Stern */
+/* Favoriten / Lesezeichen-Stern */
 #star-button .toolbarbutton-icon {
     width: 24px !important;
     height: 24px !important;
     min-width: 24px !important;
     min-height: 24px !important;
+    content: url("icons/PanelBookmarks.svg") !important;
+    list-style-image: url("icons/PanelBookmarks.svg") !important;
     background-image: url("icons/PanelBookmarks.svg") !important;
 }
 
@@ -547,10 +590,12 @@ button#main-button span.button-background.labelled {
 #PanelUI-menu-button .toolbarbutton-icon {
     width: 20px !important;
     height: 20px !important;
-    list-style-image: url("https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/firefoxbrowser.svg") !important;
+    content: url("icons/Browser.svg") !important;
+    list-style-image: url("icons/Browser.svg") !important;
+    background-image: url("icons/Browser.svg") !important;
     fill: #363636 !important;
     color: #363636 !important;
-    filter: invert(20%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(95%) contrast(90%) !important;
+    filter: none !important;
 }
 
 /* ===== 19. Firefox Split View: Tab-Höhe stabilisieren ===== */
@@ -679,5 +724,85 @@ button#main-button span.button-background.labelled {
     opacity: 1 !important;
     visibility: visible !important;
 }
-```[cite: 1]
 
+/* ===== Lesezeichen-Sidebar: Header Icon & Liste (Phosphor Light - Data URI & Masking) ===== */
+
+/* 1. Header-Icon der Seitenleiste */
+#sidebar-box #sidebar-header #sidebar-icon,
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand="bookmarks"] #sidebar-icon,
+#sidebar-header #sidebar-icon,
+#sidebar-icon {
+    display: inline-block !important;
+    content: var(--phosphor-bookmark-simple-icon) !important;
+    list-style-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-image: var(--phosphor-bookmark-simple-icon) !important;
+    -webkit-mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* 2. Einzelne Lesezeichen-Einträge in der Baumansicht */
+#bookmarks-view treechildren::-moz-tree-image,
+#bookmarks-view treechildren::-moz-tree-image(leaf),
+#placesList treechildren::-moz-tree-image(leaf),
+.sidebar-placesTreevalue {
+    content: var(--phosphor-bookmark-simple-icon) !important;
+    list-style-image: var(--phosphor-bookmark-simple-icon) !important;
+    -moz-image-region: auto !important;
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* 3. Ordner-Icons in der Baumsicht beibehalten */
+#bookmarks-view treechildren::-moz-tree-image(container),
+#placesList treechildren::-moz-tree-image(container) {
+    content: unset !important;
+    list-style-image: initial !important;
+    -moz-image-region: initial !important;
+}
+
+/* 4. Ausfallsicherer Ansatz für das Sidebar-Header-Icon (Pseudo-Element) */
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand="bookmarks"] #sidebar-icon,
+#sidebar-box[sidebarcommand="bookmarksSidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand*="bookmark"] #sidebar-icon,
+#sidebar-header #sidebar-icon {
+    display: none !important;
+}
+
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand="bookmarks"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand="bookmarksSidebar"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand*="bookmark"] #sidebar-switcher-target::before,
+#sidebar-switcher-target::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin-inline-end: 8px !important;
+    background-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    vertical-align: middle !important;
+}
+
+/* 5. Globaler Attribut-Selektor: Tauscht jede Firefox-interne Bookmark-/Star-Grafik direkt aus */
+image[src*="bookmark"],
+image[src*="star"],
+img[src*="bookmark"],
+img[src*="star"],
+[src*="bookmark-hollow.svg"],
+[src*="bookmark.svg"],
+[src*="star.svg"] {
+    content: var(--phosphor-bookmark-simple-icon) !important;
+    list-style-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-image: var(--phosphor-bookmark-simple-icon) !important;
+    -webkit-mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    mask-image: var(--phosphor-bookmark-simple-icon) !important;
+}
