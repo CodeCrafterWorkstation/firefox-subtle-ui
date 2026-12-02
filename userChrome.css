@@ -1,0 +1,683 @@
+/* ===== 1. Variablen ===== */
+:root {
+    --tab-min-height: 30px !important;
+    --tab-min-width: 180px !important;
+    --tab-max-width: 180px !important;
+    --proton-tab-block-margin: 0px !important;
+    --tab-block-margin: 0px !important;
+    --tabs-navbar-shadow-size: 0px !important;
+    --tab-shadow-max-size: 0px !important;
+
+    /* Eckige Elemente */
+    --toolbar-field-border-radius: 0px !important;
+    --urlbar-border-radius: 0px !important;
+    --toolbarbutton-border-radius: 0px !important;
+    --button-border-radius: 0px !important;
+    --tab-border-radius: 4px !important;
+    --arrowpanel-border-radius: 0px !important;
+    --menu-border-radius: 0px !important;
+    --popups-border-radius: 0px !important;
+    --panel-border-radius: 0px !important;
+
+    /* Tab-Farben */
+    --tab-selected-bgcolor: #F5F6F6 !important;
+    --lwt-selected-tab-background-color: #F5F6F6 !important;
+    --lwt-selected-tab-background-color-focus: #F5F6F6 !important;
+    --tab-line-color: transparent !important;
+}
+
+/* ===== 2. Toolbox & Leisten-Hintergrund ===== */
+#navigator-toolbox {
+    background-color: #CBCBCB !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    position: relative !important;
+}
+
+#nav-bar,
+#PersonalToolbar {
+    background-color: #F5F6F6 !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#nav-bar {
+    margin-top: 0 !important;
+    border-top: none !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    max-height: 35px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* 2. New Tab Button und Alle Tabs Button ganz rechts entfernen */
+#new-tab-button,
+#alltabs-button,
+#TabsToolbar #new-tab-button,
+#nav-bar #new-tab-button,
+.toolbarbutton-1#new-tab-button {
+    display: none !important;
+    visibility: collapse !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ===== 3. Tab-Hintergrund mit Abrundung (4px), ohne Abstände ===== */
+.tab-background {
+    border-radius: 4px 4px 0 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    min-height: var(--tab-min-height) !important;
+}
+
+/* ===== 4. FESTE TAB-BREITE 180px ===== */
+.tabbrowser-tab {
+    min-height: var(--tab-min-height) !important;
+    height: var(--tab-min-height) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+}
+
+.tabbrowser-tab[fadein]:not([closing]) {
+    margin-inline-end: 1px !important;
+}
+
+.tabbrowser-tab[fadein]:not([closing]):not([pinned]),
+#tabbrowser-tabs[overflow] .tabbrowser-tab[fadein]:not([closing]):not([pinned]),
+.tabbrowser-tab[fadein][pinned]:not([closing]) {
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+    flex: 0 0 180px !important;
+}
+
+.tab-stack {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+}
+
+/* ===== 5. TabsToolbar: 35px, Platz für Menu-Button links ===== */
+#TabsToolbar {
+    min-height: 35px !important;
+    max-height: 35px !important;
+    height: 35px !important;
+    padding-top: 5px !important;
+    padding-bottom: 0 !important;
+    padding-inline-start: 40px !important;
+    margin: 0 !important;
+    background-color: #CBCBCB !important;
+}
+
+/* ===== 6. Scrollbox/Container ===== */
+#tabbrowser-tabs {
+    min-width: 0 !important;
+}
+
+#tabbrowser-arrowscrollbox,
+.tabbrowser-arrowscrollbox,
+#tabbrowser-tabs {
+    min-height: var(--tab-min-height) !important;
+    height: var(--tab-min-height) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ===== 7. Fenster-Buttons ===== */
+.titlebar-buttonbox-container {
+    height: var(--tab-min-height) !important;
+    min-height: var(--tab-min-height) !important;
+    max-height: var(--tab-min-height) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ===== 8. Zusätzliche Buttons in der Tableiste ===== */
+#TabsToolbar #alltabs-button,
+#TabsToolbar .toolbarbutton-1 {
+    margin: 0 !important;
+    padding-block: 0 !important;
+    height: var(--tab-min-height) !important;
+}
+
+/* ===== 9. Spacer entfernen ===== */
+.titlebar-spacer {
+    display: none !important;
+}
+
+/* ===== 10. Eingabefelder & Buttons eckig + 1px Rahmen ===== */
+#urlbar-background,
+#searchbar,
+.searchbar-textbox,
+#urlbar-input-container,
+.urlbar-input-container,
+#identity-box,
+#tracking-protection-icon-container,
+#notification-popup-box,
+.urlbar-page-action,
+#page-action-buttons > *,
+.toolbarbutton-1,
+button,
+input,
+select,
+textarea,
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+    border-radius: 0 !important;
+}
+
+#urlbar-background,
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+    border: 1px solid #DBDBDB !important;
+    box-sizing: border-box !important;
+}
+
+/* ===== 11. Tab-Hintergrundfarben ===== */
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[selected] .tab-stack,
+.tabbrowser-tab[selected] .tab-content {
+    background-color: #F5F6F6 !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-background,
+.tabbrowser-tab:not([selected]) .tab-stack,
+.tabbrowser-tab:not([selected]) .tab-content {
+    background-color: #DADADA !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+
+.tab-line {
+    display: none !important;
+}
+
+/* ===== 12. Tab-Textfarbe ===== */
+.tab-label,
+.tabbrowser-tab .tab-label,
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab:not([selected]) .tab-label {
+    color: #000000 !important;
+    text-shadow: none !important;
+}
+
+.tabbrowser-tab {
+    --tab-label-color: #000000 !important;
+    --tab-selected-textcolor: #000000 !important;
+}
+
+.tabbrowser-tab .tab-label-container {
+    --tab-label-mask-size: 0px !important;
+}
+
+/* ===== 13. Suchmaschinen-Symbol in der Adressleiste ===== */
+#urlbar,
+#urlbar-container,
+#urlbar-input-container {
+    --urlbar-box-bgcolor: transparent !important;
+    --urlbar-box-hover-bgcolor: transparent !important;
+    --urlbar-box-active-bgcolor: transparent !important;
+    --urlbar-box-focus-bgcolor: transparent !important;
+    --toolbarbutton-hover-background: transparent !important;
+    --toolbarbutton-active-background: transparent !important;
+    --toolbarbutton-icon-fill-attention: currentColor !important;
+}
+
+#urlbar-searchmode-switcher,
+#urlbar-searchmode-switcher:hover,
+#urlbar-searchmode-switcher:hover:active,
+#urlbar-searchmode-switcher:focus,
+#urlbar-searchmode-switcher:focus-visible,
+#urlbar-searchmode-switcher[open],
+#urlbar-searchmode-switcher[aria-expanded="true"],
+#urlbar-searchmode-switcher > *,
+#urlbar-searchmode-switcher::before,
+#urlbar-searchmode-switcher::after,
+#urlbar[focused] #urlbar-searchmode-switcher,
+#urlbar:not([focused]) #urlbar-searchmode-switcher,
+#urlbar-search-button,
+#urlbar-search-button:hover,
+#urlbar-search-button:hover:active,
+#urlbar-search-mode-indicator,
+#urlbar-searchmode-switcher-container,
+.urlbar-searchmode-switcher-icon {
+    appearance: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+}
+
+/* ===== 15. Vivaldi Icons für Navigation & Sidebar ===== */
+#back-button .toolbarbutton-icon,
+#forward-button .toolbarbutton-icon,
+#reload-button .toolbarbutton-icon,
+#stop-button .toolbarbutton-icon,
+#home-button .toolbarbutton-icon,
+#new-tab-button .toolbarbutton-icon,
+#tabs-newtab-button .toolbarbutton-icon,
+#alltabs-newtab-button .toolbarbutton-icon,
+#star-button .toolbarbutton-icon,
+#sidebar-button .toolbarbutton-icon,
+#sidebar-icon,
+.subviewbutton[shortcut="bookmarks-sidebar-shortcut"] .menu-iconic-icon,
+.subviewbutton[shortcut="history-sidebar-shortcut"] .menu-iconic-icon {
+    list-style-image: none !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity !important;
+    fill: #363636 !important;
+    stroke: #363636 !important;
+    color: #363636 !important;
+    filter: invert(20%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(95%) contrast(90%) !important;
+    transform: none !important;
+}
+
+/* Navigations-Buttons Container (35x35px) */
+#back-button,
+#forward-button,
+#home-button,
+#sidebar-button {
+    min-width: 35px !important;
+    width: 35px !important;
+    max-width: 35px !important;
+    min-height: 35px !important;
+    height: 35px !important;
+    max-height: 35px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#back-button .toolbarbutton-icon {
+    width: 28px !important;
+    height: 28px !important;
+    background-image: url("icons/Back.svg") !important;
+}
+
+#forward-button .toolbarbutton-icon {
+    width: 28px !important;
+    height: 28px !important;
+    background-image: url("icons/Forward.svg") !important;
+}
+
+#reload-button .toolbarbutton-icon {
+    width: 19px !important;
+    height: 19px !important;
+    background-image: url("icons/Reload.svg") !important;
+}
+
+#stop-button .toolbarbutton-icon {
+    width: 19px !important;
+    height: 19px !important;
+    background-image: url("icons/Stop.svg") !important;
+}
+
+#home-button .toolbarbutton-icon {
+    width: 20px !important;
+    height: 20px !important;
+    background-image: url("icons/Home.svg") !important;
+}
+
+/* Seitenleisten-Button (Toolbar) */
+#sidebar-button {
+    visibility: visible !important;
+}
+
+#sidebar-button .toolbarbutton-icon {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    background-image: url("icons/PanelToggle.svg") !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Neuer Tab Button: In der Tab-Leiste */
+#TabsToolbar #tabs-newtab-button {
+    width: 34px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: -2.5px !important;
+    margin-bottom: 2.5px !important;
+    margin-inline: 0 !important;
+    padding: 0 !important;
+}
+
+#tabs-newtab-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    background-image: url("icons/NewTab.svg") !important;
+}
+
+/* Sidebar Icons */
+#sidebar-icon {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-header #sidebar-icon,
+#sidebar-switcher-target[favicontype="bookmarks"] .toolbarbutton-icon {
+    background-image: url("icons/PanelBookmarks.svg") !important;
+}
+
+#sidebar-box[sidebarcommand="viewHistorySidebar"] #sidebar-header #sidebar-icon,
+#sidebar-switcher-target[favicontype="history"] .toolbarbutton-icon {
+    background-image: url("icons/PanelHistory.svg") !important;
+}
+
+/* Adressleiste zentrieren und Höhe anpassen */
+#urlbar-container {
+    min-height: 35px !important;
+    height: 35px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+}
+
+#urlbar {
+    min-height: 24px !important;
+    --urlbar-height: 24px !important;
+    --urlbar-toolbar-height: 35px !important;
+}
+
+/* Favoriten-Stern */
+#star-button .toolbarbutton-icon {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    background-image: url("icons/PanelBookmarks.svg") !important;
+}
+
+/* Toolbar-Buttons Styling */
+.toolbarbutton-1 {
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-width: 35px !important;
+    min-height: 35px !important;
+}
+
+/* ===== Reload/Stop: 35x35px Fix ===== */
+#stop-reload-button,
+#nav-bar #stop-reload-button {
+    box-sizing: border-box !important;
+    width: 35px !important;
+    min-width: 35px !important;
+    max-width: 35px !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    max-height: 35px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#stop-button {
+    display: none !important;
+}
+
+#nav-bar #stop-reload-button > #reload-button {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 35px !important;
+    min-width: 35px !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    visibility: visible !important;
+}
+
+#nav-bar #stop-reload-button #reload-button .toolbarbutton-icon {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-size: contain !important;
+    transform: none !important;
+}
+
+/* ===== 16. Seitenpanel (Sidebar) Hintergrund ===== */
+#sidebar-box,
+#sidebar-header,
+#sidebar,
+.sidebar-panel,
+#bookmarks-view,
+#history-panel,
+#editBookmarkPanel,
+#placesList,
+tree,
+treechildren,
+#sidebar-search-container,
+#sidebar-search-container input,
+#sidebar-search-container search-textbox {
+    background-color: #F5F6F6 !important;
+    appearance: none !important;
+    border: none !important;
+    color: #363636 !important;
+}
+
+/* Hintergrund für einzelne Zeilen */
+treechildren::-moz-tree-row {
+    background-color: #F5F6F6 !important;
+}
+
+treechildren::-moz-tree-row(selected) {
+    background-color: #DBDBDB !important;
+}
+
+treechildren::-moz-tree-cell-text {
+    color: #363636 !important;
+}
+
+#sidebar-splitter {
+    border: none !important;
+    width: 1px !important;
+    background-color: #DBDBDB !important;
+}
+
+/* Sidebar Header Trennlinie */
+#sidebar-header {
+    border-bottom: 1px solid #DBDBDB !important;
+}
+
+button#main-button span.button-background.labelled {
+    background-color: transparent !important;
+    background-image: none !important;
+    border-radius: 0 !important;
+}
+
+/* ===== 17. Abgerundete Ecken am Content entfernen ===== */
+#tabbrowser-tabpanels,
+.browserStack,
+.browserContainer,
+#appcontent,
+#browser {
+    border-radius: 0 !important;
+}
+
+/* ===== 18. Einstellungsmenü nach links verschieben ===== */
+#PanelUI-menu-button {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 35px !important;
+    height: 35px !important;
+    z-index: 1000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+}
+
+#PanelUI-menu-button .toolbarbutton-icon {
+    width: 20px !important;
+    height: 20px !important;
+    list-style-image: url("https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/firefoxbrowser.svg") !important;
+    fill: #363636 !important;
+    color: #363636 !important;
+    filter: invert(20%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(95%) contrast(90%) !important;
+}
+
+/* ===== 19. Firefox Split View: Tab-Höhe stabilisieren ===== */
+/* ===== 19. Firefox Split View: Exakte Tab-Höhe erzwingen ===== */
+
+#tabbrowser-tabs tab-split-view-wrapper {
+    display: flex !important;
+    flex: 0 0 max-content !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+
+    height: 35px !important;
+    min-height: 35px !important;
+    max-height: 35px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+}
+
+#tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab {
+    flex: 0 0 180px !important;
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+
+    flex-shrink: 0 !important;
+    align-self: center !important;
+    box-sizing: border-box !important;
+}
+
+#tabbrowser-tabs tab-split-view-wrapper .tab-stack {
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    flex-shrink: 0 !important;
+}
+
+#tabbrowser-tabs tab-split-view-wrapper .tab-background,
+#tabbrowser-tabs tab-split-view-wrapper .tab-content {
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+}
+
+#tabbrowser-tabs #tabs-newtab-button {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    margin-inline-start: 1px !important;
+    margin-inline-end: 0 !important;
+}
+
+:root {
+    --toolbar-field-background-color: #FFFFFF !important;
+    --toolbar-field-focus-background-color: #FFFFFF !important;
+}
+
+#urlbar-background,
+#urlbar[open] > #urlbar-background,
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+    background-color: #FFFFFF !important;
+
+}
+#TabsToolbar,
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox,
+.tabbrowser-arrowscrollbox {
+    overflow: visible !important;
+    clip-path: none !important;
+}
+
+/* 1. Linie unten an #TabsToolbar (inkl. Bereich unter Fenster-Buttons) */
+#TabsToolbar {
+    position: relative !important;
+    box-shadow: inset 0 -1px 0 0 #b5b5b5 !important;
+}
+
+/* 2. Linie am unteren Rand jedes inaktiven Tabs */
+.tabbrowser-tab:not([selected]) {
+    position: relative !important;
+}
+
+.tabbrowser-tab:not([selected])::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 1px !important;
+    background-color: #b5b5b5 !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+}
+
+/* 3. Aktiver Tab hat unten keine Linie */
+.tabbrowser-tab[selected] {
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+    background-color: #F5F6F6 !important;
+    background-image: none !important;
+    box-shadow: 0 1px 0 0 #F5F6F6 !important;
+}
+
+/* Schließen-Button standardmäßig ausblenden */
+.tabbrowser-tab .tab-close-button {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Schließen-Button beim Hover über den Tab anzeigen */
+.tabbrowser-tab:hover .tab-close-button {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+```[cite: 1]
+
