@@ -306,6 +306,28 @@ textarea,
     justify-content: center !important;
 }
 
+#back-button:hover,
+#forward-button:hover,
+#home-button:hover,
+#sidebar-button:hover {
+    background-color: #EDEDED !important;
+    height: 33px !important;
+    min-height: 33px !important;
+    max-height: 33px !important;
+    margin-block: 1px !important;
+    box-sizing: border-box !important;
+}
+
+#back-button *, #back-button:hover *,
+#forward-button *, #forward-button:hover *,
+#home-button *, #home-button:hover *,
+#sidebar-button *, #sidebar-button:hover * {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
 #back-button .toolbarbutton-icon {
     width: 18px !important;
     height: 18px !important;
@@ -391,7 +413,8 @@ textarea,
 }
 
 :root {
-    --phosphor-bookmark-simple-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23363636'><path d='M184,34H72A14,14,0,0,0,58,48V224a6,6,0,0,0,9.18,5.09l60.81-38,60.83,38A6,6,0,0,0,198,224V48A14,14,0,0,0,184,34Zm2,179.17-54.83-34.26a6,6,0,0,0-6.36,0L70,213.17V48a2,2,0,0,1,2-2H184a2,2,0,0,1,2,2Z'/></svg>");
+    --phosphor-bookmark-simple-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23000000'><path d='M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z'/></svg>");
+    --phosphor-clock-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23000000'><path d='M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z'/></svg>");
 }
 
 #sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-header #sidebar-icon,
@@ -422,9 +445,9 @@ textarea,
 .subviewbutton[shortcut="history-sidebar-shortcut"] .menu-iconic-icon,
 [data-sidebar-command="viewHistorySidebar"] .toolbarbutton-icon,
 [data-sidebar-command="history"] .toolbarbutton-icon {
-    content: url("icons/clock-counter-clockwise-light.svg") !important;
-    list-style-image: url("icons/clock-counter-clockwise-light.svg") !important;
-    background-image: url("icons/clock-counter-clockwise-light.svg") !important;
+    content: url("icons/clock-light.svg") !important;
+    list-style-image: url("icons/clock-light.svg") !important;
+    background-image: url("icons/clock-light.svg") !important;
 }
 
 /* Adressleiste zentrieren und Höhe anpassen */
@@ -477,6 +500,27 @@ textarea,
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+}
+
+#stop-reload-button:hover {
+    background-color: #EDEDED !important;
+    height: 33px !important;
+    min-height: 33px !important;
+    max-height: 33px !important;
+    margin-block: 1px !important;
+    box-sizing: border-box !important;
+}
+
+#stop-reload-button *,
+#stop-reload-button:hover *,
+#reload-button *,
+#reload-button:hover *,
+#reload-button:active *,
+#stop-reload-button:active * {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
 }
 
 #stop-button {
@@ -742,11 +786,17 @@ button#main-button span.button-background.labelled {
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: contain !important;
-    width: 18px !important;
-    height: 18px !important;
+    width: 22px !important;
+    height: 22px !important;
 }
 
-/* 2. Einzelne Lesezeichen-Einträge in der Baumansicht */
+/* 2. Einzelne Lesezeichen-Einträge in der Baumansicht (inkl. Zeilenhöhe für größere Icons) */
+#bookmarks-view treechildren::-moz-tree-row,
+#placesList treechildren::-moz-tree-row {
+    height: 24px !important;
+    min-height: 24px !important;
+}
+
 #bookmarks-view treechildren::-moz-tree-image,
 #bookmarks-view treechildren::-moz-tree-image(leaf),
 #placesList treechildren::-moz-tree-image(leaf),
@@ -754,8 +804,12 @@ button#main-button span.button-background.labelled {
     content: var(--phosphor-bookmark-simple-icon) !important;
     list-style-image: var(--phosphor-bookmark-simple-icon) !important;
     -moz-image-region: auto !important;
-    width: 16px !important;
-    height: 16px !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    opacity: 1 !important;
+    fill-opacity: 1 !important;
 }
 
 /* 3. Ordner-Icons in der Baumsicht beibehalten */
@@ -782,8 +836,8 @@ button#main-button span.button-background.labelled {
 #sidebar-switcher-target::before {
     content: "" !important;
     display: inline-block !important;
-    width: 16px !important;
-    height: 16px !important;
+    width: 20px !important;
+    height: 20px !important;
     margin-inline-end: 8px !important;
     background-image: var(--phosphor-bookmark-simple-icon) !important;
     background-repeat: no-repeat !important;
@@ -805,4 +859,43 @@ img[src*="star"],
     background-image: var(--phosphor-bookmark-simple-icon) !important;
     -webkit-mask-image: var(--phosphor-bookmark-simple-icon) !important;
     mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    opacity: 1 !important;
+    fill-opacity: 1 !important;
+}
+
+/* ===== History-Sidebar: Header Icon & Attribut-Selektor (Phosphor Clock) ===== */
+#sidebar-box[sidebarcommand="viewHistorySidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand="history"] #sidebar-icon,
+#sidebar-box[sidebarcommand="historySidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand*="history"] #sidebar-icon {
+    display: none !important;
+}
+
+#sidebar-box[sidebarcommand="viewHistorySidebar"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand="history"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand="historySidebar"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand*="history"] #sidebar-switcher-target::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin-inline-end: 8px !important;
+    background-image: var(--phosphor-clock-icon) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    vertical-align: middle !important;
+}
+
+image[src*="history"],
+img[src*="history"],
+[src*="history.svg"],
+[src*="clock.svg"] {
+    content: var(--phosphor-clock-icon) !important;
+    list-style-image: var(--phosphor-clock-icon) !important;
+    background-image: var(--phosphor-clock-icon) !important;
+    -webkit-mask-image: var(--phosphor-clock-icon) !important;
+    mask-image: var(--phosphor-clock-icon) !important;
+    opacity: 1 !important;
+    fill-opacity: 1 !important;
 }
