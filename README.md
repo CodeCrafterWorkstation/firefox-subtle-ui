@@ -3,6 +3,9 @@
 > Firefox `userChrome.css` theme visually inspired by Vivaldi Subtle. Not affiliated with or endorsed by Vivaldi Technologies.  
 > Icons by [Phosphor Icons](https://phosphoricons.com/) (MIT License).
 
+> [!WARNING]
+> **Pre-Release Version**: Dies ist eine frühe Vorabversion. Es können noch grafische Glitches auftreten, einige Funktionen fehlen möglicherweise, und jegliche Hilfe, Mitwirkung sowie Säuberungen des Layouts (Code Cleanups) sind herzlich willkommen!
+
 A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI design with Phosphor Icons for all icons (both custom UI icons and original Mozilla/branding icons).
 
 ## Features
@@ -33,6 +36,9 @@ Beim Anpassen oder Ersetzen von Seitenpanel-Icons in `userChrome.css` ist Folgen
    - Modify `userChrome.css` for browser chrome UI adjustments.
    - Modify `userContent.css` for web content / internal page adjustments.
    - Update SVG icons in the `icons/` folder as needed.
+
+## Contributing & Help
+Contributions, layout cleanups, bug fixes, and feature additions are very welcome! Feel free to open issues or submit pull requests.
 
 ## Version Control
 This theme folder is initialized as a standalone Git project.
