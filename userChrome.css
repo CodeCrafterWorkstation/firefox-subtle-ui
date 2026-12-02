@@ -307,43 +307,43 @@ textarea,
 }
 
 #back-button .toolbarbutton-icon {
-    width: 28px !important;
-    height: 28px !important;
-    content: url("icons/Back.svg") !important;
-    list-style-image: url("icons/Back.svg") !important;
-    background-image: url("icons/Back.svg") !important;
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/caret-left-light.svg") !important;
+    list-style-image: url("icons/caret-left-light.svg") !important;
+    background-image: url("icons/caret-left-light.svg") !important;
 }
 
 #forward-button .toolbarbutton-icon {
-    width: 28px !important;
-    height: 28px !important;
-    content: url("icons/Forward.svg") !important;
-    list-style-image: url("icons/Forward.svg") !important;
-    background-image: url("icons/Forward.svg") !important;
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/caret-right-light.svg") !important;
+    list-style-image: url("icons/caret-right-light.svg") !important;
+    background-image: url("icons/caret-right-light.svg") !important;
 }
 
 #reload-button .toolbarbutton-icon {
-    width: 19px !important;
-    height: 19px !important;
-    content: url("icons/Reload.svg") !important;
-    list-style-image: url("icons/Reload.svg") !important;
-    background-image: url("icons/Reload.svg") !important;
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/arrow-clockwise-light.svg") !important;
+    list-style-image: url("icons/arrow-clockwise-light.svg") !important;
+    background-image: url("icons/arrow-clockwise-light.svg") !important;
 }
 
 #stop-button .toolbarbutton-icon {
-    width: 19px !important;
-    height: 19px !important;
-    content: url("icons/Stop.svg") !important;
-    list-style-image: url("icons/Stop.svg") !important;
-    background-image: url("icons/Stop.svg") !important;
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/x-light.svg") !important;
+    list-style-image: url("icons/x-light.svg") !important;
+    background-image: url("icons/x-light.svg") !important;
 }
 
 #home-button .toolbarbutton-icon {
-    width: 20px !important;
-    height: 20px !important;
-    content: url("icons/Home.svg") !important;
-    list-style-image: url("icons/Home.svg") !important;
-    background-image: url("icons/Home.svg") !important;
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/house-light.svg") !important;
+    list-style-image: url("icons/house-light.svg") !important;
+    background-image: url("icons/house-light.svg") !important;
 }
 
 /* Seitenleisten-Button (Toolbar) */
@@ -352,13 +352,13 @@ textarea,
 }
 
 #sidebar-button .toolbarbutton-icon {
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    min-height: 28px !important;
-    content: url("icons/PanelToggle.svg") !important;
-    list-style-image: url("icons/PanelToggle.svg") !important;
-    background-image: url("icons/PanelToggle.svg") !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    content: url("icons/sidebar-light.svg") !important;
+    list-style-image: url("icons/sidebar-light.svg") !important;
+    background-image: url("icons/sidebar-light.svg") !important;
     display: block !important;
     visibility: visible !important;
 }
@@ -379,9 +379,9 @@ textarea,
 #tabs-newtab-button .toolbarbutton-icon {
     width: 18px !important;
     height: 18px !important;
-    content: url("icons/NewTab.svg") !important;
-    list-style-image: url("icons/NewTab.svg") !important;
-    background-image: url("icons/NewTab.svg") !important;
+    content: url("icons/plus-light.svg") !important;
+    list-style-image: url("icons/plus-light.svg") !important;
+    background-image: url("icons/plus-light.svg") !important;
 }
 
 /* Sidebar Icons */
@@ -422,9 +422,9 @@ textarea,
 .subviewbutton[shortcut="history-sidebar-shortcut"] .menu-iconic-icon,
 [data-sidebar-command="viewHistorySidebar"] .toolbarbutton-icon,
 [data-sidebar-command="history"] .toolbarbutton-icon {
-    content: url("icons/PanelHistory.svg") !important;
-    list-style-image: url("icons/PanelHistory.svg") !important;
-    background-image: url("icons/PanelHistory.svg") !important;
+    content: url("icons/clock-counter-clockwise-light.svg") !important;
+    list-style-image: url("icons/clock-counter-clockwise-light.svg") !important;
+    background-image: url("icons/clock-counter-clockwise-light.svg") !important;
 }
 
 /* Adressleiste zentrieren und Höhe anpassen */
@@ -449,9 +449,9 @@ textarea,
     height: 24px !important;
     min-width: 24px !important;
     min-height: 24px !important;
-    content: url("icons/PanelBookmarks.svg") !important;
-    list-style-image: url("icons/PanelBookmarks.svg") !important;
-    background-image: url("icons/PanelBookmarks.svg") !important;
+    content: url("icons/bookmark-simple-light.svg") !important;
+    list-style-image: url("icons/bookmark-simple-light.svg") !important;
+    background-image: url("icons/bookmark-simple-light.svg") !important;
 }
 
 /* Toolbar-Buttons Styling */
@@ -500,10 +500,10 @@ textarea,
 }
 
 #nav-bar #stop-reload-button #reload-button .toolbarbutton-icon {
-    width: 30px !important;
-    height: 30px !important;
-    min-width: 30px !important;
-    min-height: 30px !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
     max-width: none !important;
     max-height: none !important;
     padding: 0 !important;
@@ -590,9 +590,9 @@ button#main-button span.button-background.labelled {
 #PanelUI-menu-button .toolbarbutton-icon {
     width: 20px !important;
     height: 20px !important;
-    content: url("icons/Browser.svg") !important;
-    list-style-image: url("icons/Browser.svg") !important;
-    background-image: url("icons/Browser.svg") !important;
+    content: url("icons/browser-light.svg") !important;
+    list-style-image: url("icons/browser-light.svg") !important;
+    background-image: url("icons/browser-light.svg") !important;
     fill: #363636 !important;
     color: #363636 !important;
     filter: none !important;
