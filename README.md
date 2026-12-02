@@ -1,10 +1,13 @@
-# Firefox Custom Theme (Phosphor Icons - Light)
+# Firefox Subtle UI (Compact)
 
-A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI design with Phosphor Icons in Light stroke weight for all icons (both custom UI icons and original Mozilla/branding icons).
+> Firefox `userChrome.css` theme visually inspired by Vivaldi Subtle. Not affiliated with or endorsed by Vivaldi Technologies.  
+> Icons by [Phosphor Icons](https://phosphoricons.com/) (MIT License).
+
+A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI design with Phosphor Icons for all icons (both custom UI icons and original Mozilla/branding icons).
 
 ## Features
 - **Compact & Modern UI**: Tailored tab heights, custom styling, and clean panel appearance.
-- **Phosphor Icons (Light)**: All toolbar, navigation, sidebar, bookmark, history, new tab, star, and menu icons have been replaced with Phosphor Icons in Light stroke weight.
+- **Phosphor Icons**: All toolbar, navigation, sidebar, bookmark, history, new tab, star, and menu icons have been replaced with Phosphor Icons.
 - **Custom UserContent**: Tailored styling and Phosphor branding for internal pages via `userContent.css`.
 
 ## Hinweise zum Ersetzen von Icons im Seitenpanel (Sidebar)
