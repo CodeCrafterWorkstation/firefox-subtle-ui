@@ -4,7 +4,7 @@
 > Icons by [Phosphor Icons](https://phosphoricons.com/) (MIT License).
 
 > [!WARNING]
-> **Pre-Release Version**: Dies ist eine frühe Vorabversion. Es können noch grafische Glitches auftreten, einige Funktionen fehlen möglicherweise, und jegliche Hilfe, Mitwirkung sowie Säuberungen des Layouts (Code Cleanups) sind herzlich willkommen!
+> **Pre-Release Version**: This is an early pre-release version. Graphical glitches may still occur, some features might be missing, and any help, contributions, and layout cleanups (code cleanups) are very welcome!
 
 A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI design with Phosphor Icons for all icons (both custom UI icons and original Mozilla/branding icons).
 
@@ -13,14 +13,14 @@ A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI d
 - **Phosphor Icons**: All toolbar, navigation, sidebar, bookmark, history, new tab, star, and menu icons have been replaced with Phosphor Icons.
 - **Custom UserContent**: Tailored styling and Phosphor branding for internal pages via `userContent.css`.
 
-## Hinweise zum Ersetzen von Icons im Seitenpanel (Sidebar)
+## Notes on Replacing Icons in the Side Panel (Sidebar)
 
-Da Firefox in der Seitenleiste (z. B. Lesezeichen, Chronik) Icons dynamisch per JavaScript (`sidebar.js`) setzt und überschreibt, reicht ein simples Verweisen auf Bilddateien oft nicht aus. 
+Since Firefox dynamically sets and overrides icons in the sidebar (e.g. bookmarks, history) via JavaScript (`sidebar.js`), simply referencing image files is often not enough. 
 
-Beim Anpassen oder Ersetzen von Seitenpanel-Icons in `userChrome.css` ist Folgendes zu beachten:
-1. **Natives Icon ausblenden**: Das originale `#sidebar-icon` wird per `display: none !important;` deaktiviert, um Konflikte mit dynamischen `src`-Attributen zu vermeiden.
-2. **Pseudo-Element verwenden**: Das gewünschte Phosphor-Icon wird über ein `::before`-Pseudo-Element an `#sidebar-switcher-target` mittels SVG-Data-URI (als CSS-Variable im `:root`) und CSS-Maskierung (`mask-image`) injiziert.
-3. **Attribut-Selektoren nutzen**: Globale Attribut-Selektoren (`image[src*="bookmark"]`, `image[src*="history"]`, etc.) fangen dynamisch geladene interne Firefox-Grafiken ab.
+When customizing or replacing side panel icons in `userChrome.css`, keep the following in mind:
+1. **Hide Native Icon**: Disable the original `#sidebar-icon` using `display: none !important;` to prevent conflicts with dynamic `src` attributes.
+2. **Use Pseudo-Elements**: Inject the desired Phosphor icon via a `::before` pseudo-element on `#sidebar-switcher-target` using an SVG Data-URI (as a CSS variable in `:root`) and CSS masking (`mask-image`).
+3. **Use Attribute Selectors**: Global attribute selectors (`image[src*="bookmark"]`, `image[src*="history"]`, etc.) intercept dynamically loaded internal Firefox graphics.
 
 ## Installation & Setup
 
