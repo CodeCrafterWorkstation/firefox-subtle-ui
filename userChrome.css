@@ -563,17 +563,97 @@ textarea,
 .sidebar-panel,
 #bookmarks-view,
 #history-panel,
+#historyTree,
 #editBookmarkPanel,
 #placesList,
-tree,
-treechildren,
-#sidebar-search-container,
-#sidebar-search-container input,
-#sidebar-search-container search-textbox {
+#historyTree treechildren,
+#bookmarks-view treechildren,
+#sidebar-box tree,
+#sidebar-box treechildren,
+#sidebar-search-container {
     background-color: #F5F6F6 !important;
     appearance: none !important;
+    -moz-appearance: none !important;
     border: none !important;
     color: #363636 !important;
+}
+
+/* Internal Document Styling for Sidebar (History & Bookmarks sub-documents) */
+@-moz-document url-prefix("chrome://browser/content/places/"),
+               url-prefix("chrome://browser/content/sidebar/"),
+               url-prefix("chrome://browser/content/places/historySidebar.xhtml"),
+               url-prefix("chrome://browser/content/places/bookmarksSidebar.xhtml") {
+
+    /* Such-Icon in der Sidebar-Suchleiste ausblenden */
+    .textbox-search-icon,
+    .search-box-icon,
+    image.search-box-icon,
+    #search-box image,
+    search-textbox image,
+    .search-box-button,
+    .search-button,
+    .textbox-search-sign {
+        display: none !important;
+        visibility: collapse !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Suchfeld: 28px Höhe x 220px Breite, weiß, 4px abgerundet */
+    #search-box,
+    #search-textbox,
+    search-textbox,
+    .search-box,
+    #search-box input,
+    #search-textbox input,
+    search-textbox input,
+    .textbox-input,
+    input {
+        appearance: none !important;
+        -moz-appearance: none !important;
+        background-color: #FFFFFF !important;
+        background: #FFFFFF !important;
+        border: 1px solid #DBDBDB !important;
+        border-radius: 4px !important;
+        color: #363636 !important;
+        box-shadow: none !important;
+        outline: none !important;
+        padding-inline-start: 8px !important;
+        padding-left: 8px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        width: 220px !important;
+        max-width: 220px !important;
+        box-sizing: border-box !important;
+    }
+
+    #historyTree,
+    #bookmarks-view,
+    #history-panel,
+    #sidebar-search-container,
+    window,
+    page,
+    tree,
+    treechildren {
+        background-color: #F5F6F6 !important;
+        color: #363636 !important;
+    }
+
+    /* Abstand oben am Suchfeld-Container minimieren */
+    #sidebar-search-container,
+    #sidebar-search-container > *,
+    #search-box,
+    #search-textbox,
+    search-textbox,
+    .search-box {
+        margin-top: 0 !important;
+        margin-block-start: 0 !important;
+        padding-top: 2px !important;
+        padding-block-start: 2px !important;
+    }
 }
 
 /* Hintergrund für einzelne Zeilen */
@@ -589,10 +669,24 @@ treechildren::-moz-tree-cell-text {
     color: #363636 !important;
 }
 
+/* Seitenleiste (Sidepanel) rechter Rand: Genau EINE 1px Linie in #DCDCDC */
+#sidebar-box,
+#sidebar,
+.sidebar-panel {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
 #sidebar-splitter {
     border: none !important;
     width: 1px !important;
-    background-color: #DBDBDB !important;
+    min-width: 1px !important;
+    max-width: 1px !important;
+    background-color: #DCDCDC !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
 /* Sidebar Header Trennlinie */
@@ -606,13 +700,16 @@ button#main-button span.button-background.labelled {
     border-radius: 0 !important;
 }
 
-/* ===== 17. Abgerundete Ecken am Content entfernen ===== */
+/* ===== 17. Abgerundete Ecken & Schatten am Content entfernen ===== */
 #tabbrowser-tabpanels,
 .browserStack,
 .browserContainer,
 #appcontent,
 #browser {
     border-radius: 0 !important;
+    border-left: none !important;
+    border-inline-start: none !important;
+    box-shadow: none !important;
 }
 
 /* ===== 18. Einstellungsmenü nach links verschieben ===== */
@@ -722,10 +819,11 @@ button#main-button span.button-background.labelled {
     clip-path: none !important;
 }
 
-/* 1. Linie unten an #TabsToolbar (inkl. Bereich unter Fenster-Buttons) */
-#TabsToolbar {
+/* 1. Linie unten an #TabsToolbar und #nav-bar (Adressleisten-Panel) */
+#TabsToolbar,
+#nav-bar {
     position: relative !important;
-    box-shadow: inset 0 -1px 0 0 #b5b5b5 !important;
+    box-shadow: inset 0 -1px 0 0 #DBDBDB !important;
 }
 
 /* 2. Linie am unteren Rand jedes inaktiven Tabs */
@@ -740,7 +838,7 @@ button#main-button span.button-background.labelled {
     right: 0 !important;
     bottom: 0 !important;
     height: 1px !important;
-    background-color: #b5b5b5 !important;
+    background-color: #DBDBDB !important;
     pointer-events: none !important;
     z-index: 2 !important;
 }
@@ -898,4 +996,18 @@ img[src*="history"],
     mask-image: var(--phosphor-clock-icon) !important;
     opacity: 1 !important;
     fill-opacity: 1 !important;
+}
+
+/* Text im History-Panel & Header nicht fett darstellen */
+#sidebar-box[sidebarcommand*="history"] *,
+#sidebar-box[sidebarcommand*="history"] #sidebar-header *,
+#sidebar-box[sidebarcommand*="history"] #sidebar-title,
+#sidebar-box[sidebarcommand*="history"] #sidebar-switcher-target,
+#sidebar-header *,
+#history-panel,
+#historyTree,
+#historyTree treechildren::-moz-tree-cell-text,
+#historyTree treechildren {
+    font-weight: normal !important;
+    font-weight: 400 !important;
 }
