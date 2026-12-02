@@ -1,7 +1,7 @@
 # Firefox Subtle UI (Compact)
 
 > Firefox `userChrome.css` theme visually inspired by Vivaldi Subtle. Not affiliated with or endorsed by Vivaldi Technologies.  
-> Icons by [Phosphor Icons](https://phosphoricons.com/) (MIT License).
+> Icons by [Phosphor Icons](https://phosphoricons.com/) (MIT License) — used for legal and licensing compliance reasons.
 
 > [!WARNING]
 > **Pre-Release Version**: This is an early pre-release version. Graphical glitches may still occur, some features might be missing, and any help, contributions, and layout cleanups (code cleanups) are very welcome!
