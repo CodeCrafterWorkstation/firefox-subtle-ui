@@ -6,21 +6,12 @@
 > [!WARNING]
 > **Pre-Release Version**: This is an early pre-release version. Graphical glitches may still occur, some features might be missing, and any help, contributions, and layout cleanups (code cleanups) are very welcome!
 
-A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI design with Phosphor Icons for all icons (both custom UI icons and original Mozilla/branding icons).
+A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI design with Phosphor Icons for all icons.
 
 ## Features
 - **Compact & Modern UI**: Tailored tab heights, custom styling, and clean panel appearance.
-- **Phosphor Icons**: All toolbar, navigation, sidebar, bookmark, history, new tab, star, and menu icons have been replaced with Phosphor Icons.
-- **Custom UserContent**: Tailored styling and Phosphor branding for internal pages via `userContent.css`.
-
-## Notes on Replacing Icons in the Side Panel (Sidebar)
-
-Since Firefox dynamically sets and overrides icons in the sidebar (e.g. bookmarks, history) via JavaScript (`sidebar.js`), simply referencing image files is often not enough. 
-
-When customizing or replacing side panel icons in `userChrome.css`, keep the following in mind:
-1. **Hide Native Icon**: Disable the original `#sidebar-icon` using `display: none !important;` to prevent conflicts with dynamic `src` attributes.
-2. **Use Pseudo-Elements**: Inject the desired Phosphor icon via a `::before` pseudo-element on `#sidebar-switcher-target` using an SVG Data-URI (as a CSS variable in `:root`) and CSS masking (`mask-image`).
-3. **Use Attribute Selectors**: Global attribute selectors (`image[src*="bookmark"]`, `image[src*="history"]`, etc.) intercept dynamically loaded internal Firefox graphics.
+- **Phosphor Icons**: All toolbar, navigation, sidebar, bookmark, history, new tab, and menu icons have been replaced with Phosphor Icons.
+- **Custom UserContent**: Tailored styling and branding for internal pages via `userContent.css`.
 
 ## Installation & Setup
 
