@@ -8,6 +8,10 @@
 
 A custom CSS and icon theme for Mozilla Firefox, providing a sleek, compact UI design with Phosphor Icons for all icons.
 
+## Preview
+
+![UI Preview](UI.png)
+
 ## Features
 - **Compact & Modern UI**: Tailored tab heights, custom styling, and clean panel appearance.
 - **Phosphor Icons**: All toolbar, navigation, sidebar, bookmark, history, new tab, and menu icons have been replaced with Phosphor Icons.
