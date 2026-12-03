@@ -583,10 +583,7 @@ textarea,
 }
 
 /* Sidebar-Container: Bündig am Rand, eckig, 1px Trennlinie rechts */
-#sidebar-box {
-    border-right: 1px solid #DCDCDC !important;
-    min-width: 1px !important;
-}
+
 
 #sidebar-header {
     border-bottom: 1px solid #DBDBDB !important;
@@ -717,10 +714,7 @@ button#main-button span.button-background.labelled {
 /* ===== 17. Sidebar-Trennlinie ===== */
 /* ===== 17. Permanente 1px Sidebar-Trennlinie ===== */
 
-/* Keine separate Linie an der Sidebar */
-#sidebar-box {
-    border: none !important;
-}
+
 
 /* Splitter ohne eigene sichtbare Linie */
 #sidebar-splitter {
