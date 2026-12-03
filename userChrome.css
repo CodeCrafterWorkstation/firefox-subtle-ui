@@ -712,43 +712,56 @@ button#main-button span.button-background.labelled {
 /* ===== 17. Permanente vertikale Trennlinie ===== */
 /* ===== 17. Permanente vertikale Trennlinie ===== */
 /* ===== Permanente 1px Sidebar-Trennlinie ===== */
+/* ===== 17. Permanente 1px Sidebar-Trennlinie ===== */
+/* ===== 17. Permanente Sidebar-Trennlinie ===== */
+/* ===== 17. Sidebar-Trennlinie ===== */
+/* ===== 17. Permanente 1px Sidebar-Trennlinie ===== */
 
-/* Keine eigenen Rahmen mehr */
-#sidebar-box,
-#sidebar-box::after,
-#sidebar-box::before {
-    border-right: none !important;
-    content: none !important;
+/* Keine separate Linie an der Sidebar */
+#sidebar-box {
+    border: none !important;
 }
 
-/* Splitter als Träger der Linie */
+/* Splitter ohne eigene sichtbare Linie */
 #sidebar-splitter {
     width: 1px !important;
     min-width: 1px !important;
     max-width: 1px !important;
-
-    background: #DCDCDC !important;
+    background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
 }
 
-/* Webseitenbereich ohne zusätzlichen Rand */
+/* Inhaltsbereich als Bezugspunkt */
 #appcontent {
+    position: relative !important;
     border: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
     box-shadow: none !important;
 }
 
-/* Linke obere und untere Ecken eckig */
-#browser,
+/* Die Linie sitzt exakt am linken Rand des Inhaltsbereichs */
+#appcontent::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 1px !important;
+    background-color: #DCDCDC !important;
+    pointer-events: none !important;
+    z-index: 99999 !important;
+}
+
+/* Oberen Rand des Website-Bereichs entfernen */
 #appcontent,
+#appcontent .browserStack,
+#appcontent browser,
 .browserContainer,
-.browserStack,
 #tabbrowser-tabpanels {
-    border-radius: 0 !important;
+    border-top: none !important;
+    box-shadow: none !important;
+    outline: none !important;
 }
 /* ===== 18. Einstellungsmenü nach links verschieben ===== */
 #PanelUI-menu-button {
