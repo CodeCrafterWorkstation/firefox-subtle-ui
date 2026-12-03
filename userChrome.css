@@ -1085,3 +1085,46 @@ img[src*="history"],
 #browser::before {
     border-radius: 0 !important;
 }
+
+/* ===== Sidepanel: Hintergrund überall #F5F5F5 ===== */
+#sidebar-box,
+#sidebar-box *,
+#sidebar,
+#sidebar-header,
+#sidebar-panel,
+#sidebar-browser,
+#sidebar-box browser,
+#bookmarks-view,
+#history-panel,
+.sidebar-panel,
+#sidebar-search-container,
+#historyTree,
+#historyTree treechildren,
+#bookmarks-view treechildren {
+    background: #F5F5F5 !important;
+    background-color: #F5F5F5 !important;
+    background-image: none !important;
+    --sidebar-background-color: #F5F5F5 !important;
+    --lwt-sidebar-background-color: #F5F5F5 !important;
+}
+
+/* ===== Linke Sidebar-Symbolleiste ===== */
+#sidebar-main,
+#sidebar-main *,
+#sidebar-tools,
+#sidebar-tools *,
+#sidebar-splitter {
+    background-color: #F5F5F5 !important;
+    background-image: none !important;
+}
+
+#sidebar-main {
+    outline: 3px solid red !important;
+    background: red !important;
+}
+
+/* ===== Hintergrund der Sidebar-Symbolleiste ===== */
+.buttons-wrapper {
+    background-color: #F5F5F5 !important;
+    background-image: none !important;
+}
