@@ -709,6 +709,7 @@ button#main-button span.button-background.labelled {
     border-radius: 0 !important;
     border-left: none !important;
     border-inline-start: none !important;
+    border-top: none !important;
     box-shadow: none !important;
 }
 
@@ -823,7 +824,7 @@ button#main-button span.button-background.labelled {
 #TabsToolbar,
 #nav-bar {
     position: relative !important;
-    box-shadow: inset 0 -1px 0 0 #DBDBDB !important;
+    box-shadow: inset 0 -1px 0 0 #b5b5b5 !important;
 }
 
 /* 2. Linie am unteren Rand jedes inaktiven Tabs */
@@ -838,7 +839,7 @@ button#main-button span.button-background.labelled {
     right: 0 !important;
     bottom: 0 !important;
     height: 1px !important;
-    background-color: #DBDBDB !important;
+    background-color: #b5b5b5 !important;
     pointer-events: none !important;
     z-index: 2 !important;
 }

@@ -20,3 +20,11 @@ This document provides technical instructions and architecture guidelines for AI
 4. **Tree View Styling (`treechildren`)**:
    - When customizing tree items in places/bookmarks/history views, always include `-moz-image-region: auto !important;` to prevent default sprite sheet clipping.
    - Set tree row heights (`treechildren::-moz-tree-row`) explicitly when scaling icon sizes.
+
+5. **Toolbar & Tab Separator Logic (1px line)**:
+   - The global separator line under `#TabsToolbar` and `#nav-bar` is implemented using `box-shadow: inset 0 -1px 0 0 #b5b5b5 !important;`.
+   - **Inactive Tabs**: Inactive tab backgrounds are opaque and cover the toolbar shadow. They must restore the line using a pseudo-element: `.tabbrowser-tab:not([selected])::after` (1px height, `#b5b5b5` background).
+   - **Active Tab (0px line)**: The active tab must hide the separator. This is achieved by:
+     - Setting `z-index: 10 !important;` on `.tabbrowser-tab[selected]`.
+     - Applying an *outer* shadow to `.tabbrowser-tab[selected] .tab-background` using `box-shadow: 0 1px 0 0 #F5F6F6 !important;` (color must match tab background). This shadow projects downwards to mask the toolbar's separator line.
+     - **Warning**: Do not use `border-bottom` or negative margins to achieve this, as it causes layout shifts and thickness inconsistencies (2px lines) across different tab states.
