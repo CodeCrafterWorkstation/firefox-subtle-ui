@@ -20,9 +20,9 @@
     --panel-border-radius: 0px !important;
 
     /* Tab-Farben */
-    --tab-selected-bgcolor: #F5F6F6 !important;
-    --lwt-selected-tab-background-color: #F5F6F6 !important;
-    --lwt-selected-tab-background-color-focus: #F5F6F6 !important;
+    --tab-selected-bgcolor: #F5F5F5 !important;
+    --lwt-selected-tab-background-color: #F5F5F5 !important;
+    --lwt-selected-tab-background-color-focus: #F5F5F5 !important;
     --tab-line-color: transparent !important;
 }
 
@@ -37,7 +37,7 @@
 
 #nav-bar,
 #PersonalToolbar {
-    background-color: #F5F6F6 !important;
+    background-color: #F5F5F5 !important;
     background-image: none !important;
     border: none !important;
     box-shadow: none !important;
@@ -185,7 +185,7 @@ textarea,
 .tabbrowser-tab[selected] .tab-background,
 .tabbrowser-tab[selected] .tab-stack,
 .tabbrowser-tab[selected] .tab-content {
-    background-color: #F5F6F6 !important;
+    background-color: #F5F5F5 !important;
     background-image: none !important;
     opacity: 1 !important;
 }
@@ -556,7 +556,7 @@ textarea,
     transform: none !important;
 }
 
-/* ===== 16. Seitenpanel (Sidebar) Hintergrund ===== */
+/* ===== 16. Seitenpanel (Sidebar) - Vivaldi Style ===== */
 #sidebar-box,
 #sidebar-header,
 #sidebar,
@@ -571,11 +571,36 @@ textarea,
 #sidebar-box tree,
 #sidebar-box treechildren,
 #sidebar-search-container {
-    background-color: #F5F6F6 !important;
+    background-color: #F5F5F5 !important;
     appearance: none !important;
     -moz-appearance: none !important;
     border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     color: #363636 !important;
+    box-shadow: none !important;
+}
+
+/* Sidebar-Container: Bündig am Rand, eckig, 1px Trennlinie rechts */
+#sidebar-box {
+    border-right: 1px solid #DCDCDC !important;
+    min-width: 1px !important;
+}
+
+#sidebar-header {
+    border-bottom: 1px solid #DBDBDB !important;
+    padding: 4px 8px !important;
+    border-radius: 0 !important;
+}
+
+#sidebar-splitter {
+    width: 1px !important;
+    min-width: 1px !important;
+    max-width: 1px !important;
+    background-color: transparent !important;
+    border: none !important;
+    margin: 0 !important;
 }
 
 /* Internal Document Styling for Sidebar (History & Bookmarks sub-documents) */
@@ -638,7 +663,7 @@ textarea,
     page,
     tree,
     treechildren {
-        background-color: #F5F6F6 !important;
+        background-color: #F5F5F5 !important;
         color: #363636 !important;
     }
 
@@ -658,7 +683,7 @@ textarea,
 
 /* Hintergrund für einzelne Zeilen */
 treechildren::-moz-tree-row {
-    background-color: #F5F6F6 !important;
+    background-color: #F5F5F5 !important;
 }
 
 treechildren::-moz-tree-row(selected) {
@@ -669,25 +694,6 @@ treechildren::-moz-tree-cell-text {
     color: #363636 !important;
 }
 
-/* Seitenleiste (Sidepanel) rechter Rand: Genau EINE 1px Linie in #DCDCDC */
-#sidebar-box,
-#sidebar,
-.sidebar-panel {
-    border: none !important;
-    box-shadow: none !important;
-    outline: none !important;
-}
-
-#sidebar-splitter {
-    border: none !important;
-    width: 1px !important;
-    min-width: 1px !important;
-    max-width: 1px !important;
-    background-color: #DCDCDC !important;
-    box-shadow: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
 
 /* Sidebar Header Trennlinie */
 #sidebar-header {
@@ -700,19 +706,50 @@ button#main-button span.button-background.labelled {
     border-radius: 0 !important;
 }
 
-/* ===== 17. Abgerundete Ecken & Schatten am Content entfernen ===== */
-#tabbrowser-tabpanels,
-.browserStack,
-.browserContainer,
-#appcontent,
-#browser {
-    border-radius: 0 !important;
-    border-left: none !important;
-    border-inline-start: none !important;
-    border-top: none !important;
+/* ===== 17. Content-Bereich & Permanente vertikale Linie ===== */
+/* ===== 17. Permanente vertikale Trennlinie ===== */
+
+/* ===== 17. Permanente vertikale Trennlinie ===== */
+/* ===== 17. Permanente vertikale Trennlinie ===== */
+/* ===== Permanente 1px Sidebar-Trennlinie ===== */
+
+/* Keine eigenen Rahmen mehr */
+#sidebar-box,
+#sidebar-box::after,
+#sidebar-box::before {
+    border-right: none !important;
+    content: none !important;
+}
+
+/* Splitter als Träger der Linie */
+#sidebar-splitter {
+    width: 1px !important;
+    min-width: 1px !important;
+    max-width: 1px !important;
+
+    background: #DCDCDC !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Webseitenbereich ohne zusätzlichen Rand */
+#appcontent {
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
     box-shadow: none !important;
 }
 
+/* Linke obere und untere Ecken eckig */
+#browser,
+#appcontent,
+.browserContainer,
+.browserStack,
+#tabbrowser-tabpanels {
+    border-radius: 0 !important;
+}
 /* ===== 18. Einstellungsmenü nach links verschieben ===== */
 #PanelUI-menu-button {
     position: fixed !important;
@@ -820,12 +857,17 @@ button#main-button span.button-background.labelled {
     clip-path: none !important;
 }
 
-/* 1. Linie unten an #TabsToolbar und #nav-bar (Adressleisten-Panel) */
-#TabsToolbar,
-#nav-bar {
+/* 1. Linie unten an #TabsToolbar (Obere) und #nav-bar (Untere) */
+#TabsToolbar {
     position: relative !important;
     box-shadow: inset 0 -1px 0 0 #b5b5b5 !important;
 }
+
+#nav-bar {
+    position: relative !important;
+    box-shadow: inset 0 -1px 0 0 #DCDCDC !important;
+}
+
 
 /* 2. Linie am unteren Rand jedes inaktiven Tabs */
 .tabbrowser-tab:not([selected]) {
@@ -851,10 +893,11 @@ button#main-button span.button-background.labelled {
 }
 
 .tabbrowser-tab[selected] .tab-background {
-    background-color: #F5F6F6 !important;
+    background-color: #F5F5F5 !important;
     background-image: none !important;
-    box-shadow: 0 1px 0 0 #F5F6F6 !important;
+    box-shadow: 0 1px 0 0 #F5F5F5 !important;
 }
+
 
 /* Schließen-Button standardmäßig ausblenden */
 .tabbrowser-tab .tab-close-button {
@@ -1011,4 +1054,21 @@ img[src*="history"],
 #historyTree treechildren {
     font-weight: normal !important;
     font-weight: 400 !important;
+}
+
+/* Linke obere und untere Ecke des Browserbereichs eckig erzwingen */
+#browser,
+#browser::before,
+#appcontent,
+.browserContainer,
+.browserStack,
+#tabbrowser-tabpanels {
+    border-radius: 0 !important;
+    clip-path: none !important;
+    overflow: visible !important;
+}
+
+/* Permanente Trennlinie ebenfalls eckig */
+#browser::before {
+    border-radius: 0 !important;
 }
