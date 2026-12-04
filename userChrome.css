@@ -1122,3 +1122,24 @@ img[src*="history"],
     background-color: #F5F5F5 !important;
     background-image: none !important;
 }
+/* ===== Bottom Button Panel ===== */
+
+/* ===== Bottom Button Panel ===== */
+#main-window::after {
+    content: "" !important;
+    display: block !important;
+
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    height: 28px !important;
+    box-sizing: border-box !important;
+
+    background-color: #F5F5F5 !important;
+    border-top: 1px solid #DBDBDB !important;
+
+    z-index: 999999 !important;
+    pointer-events: none !important;
+}
