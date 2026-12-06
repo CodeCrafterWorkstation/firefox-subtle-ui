@@ -1,0 +1,9 @@
+*~
+*.bak
+.DS_Store
+Thumbs.db
+phosphor-icons/
+.idea/
+.vscode/
+__pycache__/
+*.pyc

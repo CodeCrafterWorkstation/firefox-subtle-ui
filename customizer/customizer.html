@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Firefox Subtle UI - Direct Customizer</title>
+  <style>
+    body {
+      max-width: 560px;
+      margin: 40px auto;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 30px;
+      background: #F5F6F6;
+      color: #363636;
+      border: 1px solid #DBDBDB;
+      border-radius: 8px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+      border-bottom: 1px solid #DBDBDB;
+      padding-bottom: 10px;
+    }
+    p {
+      font-size: 13px;
+      color: #666;
+    }
+    .control-card {
+      background: #EAEAEA;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    .control-group {
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    label {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    input[type="color"] {
+      border: 1px solid #DBDBDB;
+      border-radius: 4px;
+      width: 48px;
+      height: 32px;
+      cursor: pointer;
+      background: #fff;
+    }
+    input[type="range"] {
+      width: 140px;
+      cursor: pointer;
+    }
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    #saveBtn {
+      flex: 2;
+      background: #363636;
+      color: #fff;
+    }
+    #saveBtn:hover {
+      background: #000;
+    }
+    #restoreBtn {
+      flex: 1;
+      background: #E2E2E2;
+      color: #363636;
+      border: 1px solid #DBDBDB;
+    }
+    #restoreBtn:hover {
+      background: #DBDBDB;
+    }
+  </style>
+</head>
+<body>
+  <h2>Firefox Subtle UI - Theme Customizer</h2>
+  <p>Passe Farben, Icon-Größe und Abstände an. Beim Speichern werden alle Änderungen direkt in deine <code>userChrome.css</code> geschrieben.</p>
+
+  <div class="control-card">
+    <div class="control-group">
+      <label>Seitenleisten Icon-Größe: <strong id="iconSizeLabel">20px</strong></label>
+      <input type="range" id="sidebarIconSize" min="14" max="28" value="20" step="1">
+    </div>
+    <div class="control-group">
+      <label>Seitenleisten Icon-Abstand (Padding): <strong id="itemSpacingLabel">5px</strong></label>
+      <input type="range" id="sidebarItemSpacing" min="1" max="16" value="5" step="1">
+    </div>
+    <div class="control-group" style="margin-bottom: 0;">
+      <label>Seitenleisten Aktiv-Rand links (Accent)</label>
+      <input type="color" id="sidebarSelectedEdge" value="#CBCBCB">
+    </div>
+  </div>
+
+  <div class="control-group">
+    <label>Main UI & Sidebar Background (Original: #F5F5F5)</label>
+    <input type="color" id="hex_F5F5F5" value="#F5F5F5" data-original="#F5F5F5">
+  </div>
+  <div class="control-group">
+    <label>Top Panel & Tableiste (#navigator-toolbox) [#CBCBCB]</label>
+    <input type="color" id="hex_CBCBCB" value="#CBCBCB" data-original="#CBCBCB">
+  </div>
+  <div class="control-group">
+    <label>Inaktive Tabs Hintergrund [#DADADA]</label>
+    <input type="color" id="hex_DADADA" value="#DADADA" data-original="#DADADA">
+  </div>
+  <div class="control-group">
+    <label>Haupt-Ränder & Trennlinien [#DBDBDB]</label>
+    <input type="color" id="hex_DBDBDB" value="#DBDBDB" data-original="#DBDBDB">
+  </div>
+  <div class="control-group">
+    <label>Buttons Hover-Hintergrund [#EDEDED]</label>
+    <input type="color" id="hex_EDEDED" value="#EDEDED" data-original="#EDEDED">
+  </div>
+  <div class="control-group">
+    <label>Text & Icons Farbe [#363636]</label>
+    <input type="color" id="hex_363636" value="#363636" data-original="#363636">
+  </div>
+  <div class="control-group">
+    <label>Tab-Beschriftung Textfarbe [#000000]</label>
+    <input type="color" id="hex_000000" value="#000000" data-original="#000000">
+  </div>
+  <div class="control-group">
+    <label>Adressleiste & Suchfeld Hintergrund [#FFFFFF]</label>
+    <input type="color" id="hex_FFFFFF" value="#FFFFFF" data-original="#FFFFFF">
+  </div>
+  <div class="control-group">
+    <label>Seitenleisten-Trennlinie (#appcontent) [#DCDCDC]</label>
+    <input type="color" id="hex_DCDCDC" value="#DCDCDC" data-original="#DCDCDC">
+  </div>
+  <div class="control-group">
+    <label>Tableisten Unterkanten-Linie [#b5b5b5]</label>
+    <input type="color" id="hex_b5b5b5" value="#b5b5b5" data-original="#b5b5b5">
+  </div>
+
+  <div class="button-group">
+    <button id="saveBtn">Speichern & Ersetzen</button>
+    <button id="restoreBtn">Standard zurücksetzen</button>
+  </div>
+
+  <script>
+    const sliderSize = document.getElementById("sidebarIconSize");
+    const labelSize = document.getElementById("iconSizeLabel");
+
+    const sliderSpacing = document.getElementById("sidebarItemSpacing");
+    const labelSpacing = document.getElementById("itemSpacingLabel");
+
+    sliderSize.addEventListener("input", () => {
+      labelSize.textContent = sliderSize.value + "px";
+    });
+
+    sliderSpacing.addEventListener("input", () => {
+      labelSpacing.textContent = sliderSpacing.value + "px";
+    });
+
+    let currentHexes = {
+      "#F5F5F5": document.getElementById("hex_F5F5F5").value,
+      "#CBCBCB": document.getElementById("hex_CBCBCB").value,
+      "#DADADA": document.getElementById("hex_DADADA").value,
+      "#DBDBDB": document.getElementById("hex_DBDBDB").value,
+      "#EDEDED": document.getElementById("hex_EDEDED").value,
+      "#363636": document.getElementById("hex_363636").value,
+      "#000000": document.getElementById("hex_000000").value,
+      "#FFFFFF": document.getElementById("hex_FFFFFF").value,
+      "#DCDCDC": document.getElementById("hex_DCDCDC").value,
+      "#b5b5b5": document.getElementById("hex_b5b5b5").value
+    };
+
+    document.getElementById("saveBtn").addEventListener("click", async () => {
+      const replacements = {};
+      const inputs = document.querySelectorAll("input[type='color']");
+
+      inputs.forEach(input => {
+        const origHex = input.getAttribute("data-original");
+        if (origHex) {
+          const currentHex = currentHexes[origHex] || origHex;
+          const newHex = input.value;
+
+          if (currentHex.toLowerCase() !== newHex.toLowerCase()) {
+            replacements[currentHex] = newHex;
+            currentHexes[origHex] = newHex;
+          }
+        }
+      });
+
+      const payload = {
+        replacements: replacements,
+        sidebarIconSize: sliderSize.value,
+        sidebarItemSpacing: sliderSpacing.value,
+        sidebarSelectedEdge: document.getElementById("sidebarSelectedEdge").value
+      };
+
+      try {
+        const response = await fetch('http://localhost:8765/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (response.ok) {
+          alert("Erfolgreich in deiner userChrome.css gespeichert! Starte Firefox neu, um die Änderungen zu sehen.");
+        } else {
+          alert("Fehler beim Speichern.");
+        }
+      } catch (err) {
+        alert("Server läuft nicht! Starte zuerst 'python3 server.py' im customizer-Ordner.");
+      }
+    });
+
+    document.getElementById("restoreBtn").addEventListener("click", () => {
+      sliderSize.value = 20;
+      labelSize.textContent = "20px";
+      sliderSpacing.value = 5;
+      labelSpacing.textContent = "5px";
+      document.getElementById("sidebarSelectedEdge").value = "#CBCBCB";
+      const inputs = document.querySelectorAll("input[type='color']");
+      inputs.forEach(input => {
+        const origHex = input.getAttribute("data-original");
+        if (origHex) {
+          input.value = origHex;
+        }
+      });
+      document.getElementById("saveBtn").click();
+    });
+  </script>
+</body>
+</html>

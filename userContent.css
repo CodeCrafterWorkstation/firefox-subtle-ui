@@ -1,0 +1,22 @@
+@-moz-document url("about:newtab"), url("about:home") {
+    /* 1. Versteckt das originale Firefox-Branding komplett */
+    .logo-and-wordmark, .logo, .wordmark, .firefox-logo {
+        display: none !important;
+    }
+
+    /* 2. Fügt das offizielle Phosphor Light Browser-Icon an derselben Stelle ein */
+    .search-wrapper .logo-and-wordmark::before {
+        content: "";
+        display: block;
+        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23363636'><path d='M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM40,54H216a2,2,0,0,1,2,2V90H38V56A2,2,0,0,1,40,54ZM216,202H40a2,2,0,0,1-2-2V102H218v98A2,2,0,0,1,216,202Z'/></svg>") no-repeat center !important;
+        background-size: contain !important;
+        width: 120px !important;
+        height: 120px !important;
+        margin: 0 auto 20px auto !important;
+    }
+
+    /* Fallback für ältere Firefox Versionen */
+    body {
+        --newtab-logo-url: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23363636'><path d='M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM40,54H216a2,2,0,0,1,2,2V90H38V56A2,2,0,0,1,40,54ZM216,202H40a2,2,0,0,1-2-2V102H218v98A2,2,0,0,1,216,202Z'/></svg>") !important;
+    }
+}

@@ -1,0 +1,1479 @@
+/* ===== 1. Variablen ===== */
+:root {
+    --tab-min-height: 30px !important;
+    --tab-min-width: 180px !important;
+    --tab-max-width: 180px !important;
+    --proton-tab-block-margin: 0px !important;
+    --tab-block-margin: 0px !important;
+    --tabs-navbar-shadow-size: 0px !important;
+    --tab-shadow-max-size: 0px !important;
+
+    /* Eckige Elemente */
+    --toolbar-field-border-radius: 0px !important;
+    --urlbar-border-radius: 0px !important;
+    --toolbarbutton-border-radius: 0px !important;
+    --button-border-radius: 0px !important;
+    --tab-border-radius: 4px !important;
+    --arrowpanel-border-radius: 0px !important;
+    --menu-border-radius: 0px !important;
+    --popups-border-radius: 0px !important;
+    --panel-border-radius: 0px !important;
+
+    /* Tab-Farben */
+    --tab-selected-bgcolor: var(--custom-tab-bg, #f5f5f5) !important;
+    --lwt-selected-tab-background-color: var(--custom-tab-bg, #f5f5f5) !important;
+    --lwt-selected-tab-background-color-focus: var(--custom-tab-bg, #f5f5f5) !important;
+    --tab-line-color: transparent !important;
+
+                                        /* --- CUSTOMIZABLE COLORS START --- */
+    --custom-tab-bg: #38b7b7;
+    --custom-unselected-tab-bg: #dadada;
+    --custom-toolbar-bg: #f5f6f6;
+    --custom-text-color: #363636;
+    --custom-border-color: #dbdbdb;
+    --custom-hover-bg: #ededed;
+    --custom-sidebar-bg: #f5f6f6;
+    --custom-sidebar-text: #363636;
+    --custom-search-bg: #34839d;
+    --custom-bottom-panel-bg: #4bc3c3;
+    --sidebar-selected-edge: #8588d5;
+    /* --- CUSTOMIZABLE COLORS END --- */
+
+    /* --- SIDEBAR ICON SIZING --- */
+    --sidebar-icon-size: 20px;
+    --sidebar-tree-row-height: 27px;
+    --sidebar-item-padding: 5px;
+
+    /* Adressleiste */
+    --toolbar-field-background-color: #FFFFFF !important;
+    --toolbar-field-focus-background-color: #FFFFFF !important;
+
+    /* Sidebar-Icons (Phosphor, Data-URIs) mit Rendering-Optimierung */
+    --phosphor-bookmark-simple-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' shape-rendering='geometricPrecision'><rect width='256' height='256' fill='none'/><path d='M192,224l-64-40L64,224V48a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8Z' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/></svg>");
+    --phosphor-clock-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' shape-rendering='geometricPrecision'><rect width='256' height='256' fill='none'/><circle cx='128' cy='128' r='96' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><polyline points='128 72 128 128 184 128' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/></svg>");
+    --phosphor-devices-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' shape-rendering='geometricPrecision'><rect width='256' height='256' fill='none'/><rect x='136' y='104' width='128' height='80' rx='16' transform='translate(344 -56) rotate(90)' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><line x1='128' y1='208' x2='88' y2='208' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><path d='M160,176H40a16,16,0,0,1-16-16V64A16,16,0,0,1,40,48H184a16,16,0,0,1,16,16V80' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><line x1='192' y1='112' x2='208' y2='112' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/></svg>");
+    --phosphor-circuitry-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' shape-rendering='geometricPrecision'><rect width='256' height='256' fill='none'/><circle cx='168' cy='104' r='16' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><circle cx='88' cy='168' r='16' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><polyline points='152 216 152 160 88 96 88 40' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><line x1='88' y1='152' x2='88' y2='96' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><rect x='40' y='40' width='176' height='176' rx='8' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><polyline points='136 40 136 72 156.69 92.69' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/></svg>");
+    --phosphor-sparkle-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' shape-rendering='geometricPrecision'><rect width='256' height='256' fill='none'/><path d='M84.27,171.73l-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3a7.92,7.92,0,0,1,0,14.86l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0Z' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><line x1='176' y1='16' x2='176' y2='64' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><line x1='224' y1='72' x2='224' y2='104' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><line x1='152' y1='40' x2='200' y2='40' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/><line x1='208' y1='88' x2='240' y2='88' fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='16'/></svg>");
+}}
+
+/* ===== 2. Toolbox & Leisten-Hintergrund ===== */
+#navigator-toolbox {
+    background-color: #cbcbcb !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    position: relative !important;
+}
+
+#nav-bar,
+#PersonalToolbar {
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#nav-bar {
+    margin-top: 0 !important;
+    border-top: none !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    max-height: 35px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* New Tab Button und Alle Tabs Button ganz rechts entfernen */
+#new-tab-button,
+#alltabs-button,
+#TabsToolbar #new-tab-button,
+#nav-bar #new-tab-button,
+.toolbarbutton-1#new-tab-button {
+    display: none !important;
+    visibility: collapse !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ===== 3. Tab-Hintergrund mit Abrundung (4px), ohne Abstände ===== */
+.tab-background {
+    border-radius: 4px 4px 0 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    min-height: var(--tab-min-height) !important;
+}
+
+/* ===== 4. FESTE TAB-BREITE 180px ===== */
+.tabbrowser-tab {
+    min-height: var(--tab-min-height) !important;
+    height: var(--tab-min-height) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+}
+
+.tabbrowser-tab[fadein]:not([closing]) {
+    margin-inline-end: 1px !important;
+}
+
+.tabbrowser-tab[fadein]:not([closing]):not([pinned]),
+#tabbrowser-tabs[overflow] .tabbrowser-tab[fadein]:not([closing]):not([pinned]),
+.tabbrowser-tab[fadein][pinned]:not([closing]) {
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+    flex: 0 0 180px !important;
+}
+
+.tab-stack {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+}
+
+/* ===== 5. TabsToolbar: 35px, Platz für Menu-Button links ===== */
+#TabsToolbar {
+    min-height: 35px !important;
+    max-height: 35px !important;
+    height: 35px !important;
+    padding-top: 5px !important;
+    padding-bottom: 0 !important;
+    padding-inline-start: 40px !important;
+    margin: 0 !important;
+    background-color: #cbcbcb !important;
+}
+
+/* ===== 6. Scrollbox/Container ===== */
+#tabbrowser-tabs {
+    min-width: 0 !important;
+}
+
+#tabbrowser-arrowscrollbox,
+.tabbrowser-arrowscrollbox,
+#tabbrowser-tabs {
+    min-height: var(--tab-min-height) !important;
+    height: var(--tab-min-height) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ===== 7. Fenster-Buttons ===== */
+.titlebar-buttonbox-container {
+    height: var(--tab-min-height) !important;
+    min-height: var(--tab-min-height) !important;
+    max-height: var(--tab-min-height) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ===== 8. Zusätzliche Buttons in der Tableiste ===== */
+#TabsToolbar #alltabs-button,
+#TabsToolbar .toolbarbutton-1 {
+    margin: 0 !important;
+    padding-block: 0 !important;
+    height: var(--tab-min-height) !important;
+}
+
+/* ===== 9. Spacer entfernen ===== */
+.titlebar-spacer {
+    display: none !important;
+}
+
+/* ===== 10. Eingabefelder & Buttons eckig + 1px Rahmen ===== */
+#urlbar-background,
+#searchbar,
+.searchbar-textbox,
+#urlbar-input-container,
+.urlbar-input-container,
+#identity-box,
+#tracking-protection-icon-container,
+#notification-popup-box,
+.urlbar-page-action,
+#page-action-buttons > *,
+.toolbarbutton-1,
+button,
+input,
+select,
+textarea,
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+    border-radius: 0 !important;
+}
+
+#urlbar-background,
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+    border: 1px solid #DBDBDB !important;
+    box-sizing: border-box !important;
+}
+
+/* ===== 11. Tab-Hintergrundfarben ===== */
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[selected] .tab-stack,
+.tabbrowser-tab[selected] .tab-content {
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-background,
+.tabbrowser-tab:not([selected]) .tab-stack,
+.tabbrowser-tab:not([selected]) .tab-content {
+    background-color: #DADADA !important;
+    background-image: none !important;
+    opacity: 1 !important;
+}
+
+.tab-line {
+    display: none !important;
+}
+
+/* ===== 12. Tab-Textfarbe ===== */
+.tab-label,
+.tabbrowser-tab .tab-label,
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab:not([selected]) .tab-label {
+    color: #000000 !important;
+    text-shadow: none !important;
+}
+
+.tabbrowser-tab {
+    --tab-label-color: #000000 !important;
+    --tab-selected-textcolor: #000000 !important;
+}
+
+.tabbrowser-tab .tab-label-container {
+    --tab-label-mask-size: 0px !important;
+}
+
+/* ===== 13. Suchmaschinen-Symbol in der Adressleiste ===== */
+#urlbar,
+#urlbar-container,
+#urlbar-input-container {
+    --urlbar-box-bgcolor: transparent !important;
+    --urlbar-box-hover-bgcolor: transparent !important;
+    --urlbar-box-active-bgcolor: transparent !important;
+    --urlbar-box-focus-bgcolor: transparent !important;
+    --toolbarbutton-hover-background: transparent !important;
+    --toolbarbutton-active-background: transparent !important;
+    --toolbarbutton-icon-fill-attention: currentColor !important;
+}
+
+#urlbar-searchmode-switcher,
+#urlbar-searchmode-switcher:hover,
+#urlbar-searchmode-switcher:hover:active,
+#urlbar-searchmode-switcher:focus,
+#urlbar-searchmode-switcher:focus-visible,
+#urlbar-searchmode-switcher[open],
+#urlbar-searchmode-switcher[aria-expanded="true"],
+#urlbar-searchmode-switcher > *,
+#urlbar-searchmode-switcher::before,
+#urlbar-searchmode-switcher::after,
+#urlbar[focused] #urlbar-searchmode-switcher,
+#urlbar:not([focused]) #urlbar-searchmode-switcher,
+#urlbar-search-button,
+#urlbar-search-button:hover,
+#urlbar-search-button:hover:active,
+#urlbar-search-mode-indicator,
+#urlbar-searchmode-switcher-container,
+.urlbar-searchmode-switcher-icon {
+    appearance: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+}
+
+/* ===== 14. Vivaldi Icons für Navigation & Sidebar ===== */
+#back-button .toolbarbutton-icon,
+#forward-button .toolbarbutton-icon,
+#reload-button .toolbarbutton-icon,
+#stop-button .toolbarbutton-icon,
+#home-button .toolbarbutton-icon,
+#new-tab-button .toolbarbutton-icon,
+#tabs-newtab-button .toolbarbutton-icon,
+#alltabs-newtab-button .toolbarbutton-icon,
+#star-button .toolbarbutton-icon,
+#sidebar-button .toolbarbutton-icon,
+#sidebar-icon,
+.subviewbutton[shortcut="bookmarks-sidebar-shortcut"] .menu-iconic-icon,
+.subviewbutton[shortcut="history-sidebar-shortcut"] .menu-iconic-icon {
+    list-style-image: none !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity !important;
+    fill: #363636 !important;
+    stroke: #363636 !important;
+    color: #363636 !important;
+    filter: invert(20%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(95%) contrast(90%) !important;
+    transform: none !important;
+}
+
+/* Navigations-Buttons Container (35x35px) */
+#back-button,
+#forward-button,
+#home-button,
+#sidebar-button {
+    min-width: 35px !important;
+    width: 35px !important;
+    max-width: 35px !important;
+    min-height: 35px !important;
+    height: 35px !important;
+    max-height: 35px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    --toolbarbutton-hover-background: transparent !important;
+    --toolbarbutton-active-background: transparent !important;
+}
+
+#back-button:hover,
+#forward-button:hover,
+#home-button:hover,
+#sidebar-button:hover {
+    background-color: var(--custom-hover-bg, #EDEDED) !important;
+    height: 33px !important;
+    min-height: 33px !important;
+    max-height: 33px !important;
+    margin-block: 1px !important;
+    box-sizing: border-box !important;
+}
+
+#back-button:active,
+#forward-button:active,
+#home-button:active,
+#sidebar-button:active,
+#back-button[open],
+#forward-button[open],
+#home-button[open],
+#sidebar-button[open],
+#back-button[selected],
+#forward-button[selected],
+#home-button[selected],
+#sidebar-button[selected],
+#back-button[checked],
+#forward-button[checked],
+#home-button[checked],
+#sidebar-button[checked],
+#back-button[aria-expanded="true"],
+#forward-button[aria-expanded="true"],
+#home-button[aria-expanded="true"],
+#sidebar-button[aria-expanded="true"],
+#back-button[aria-pressed="true"],
+#forward-button[aria-pressed="true"],
+#home-button[aria-pressed="true"],
+#sidebar-button[aria-pressed="true"],
+#sidebar-button[_moz-menuactive] {
+    background-color: var(--custom-border-color, #DBDBDB) !important;
+    background: var(--custom-border-color, #DBDBDB) !important;
+    height: 33px !important;
+    min-height: 33px !important;
+    max-height: 33px !important;
+    margin-block: 1px !important;
+    box-sizing: border-box !important;
+}
+
+#back-button *, #back-button:hover *, #back-button:active *, #back-button[open] *,
+#forward-button *, #forward-button:hover *, #forward-button:active *, #forward-button[open] *,
+#home-button *, #home-button:hover *, #home-button:active *, #home-button[open] *,
+#sidebar-button *, #sidebar-button:hover *, #sidebar-button:active *, #sidebar-button[open] * {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+#back-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/caret-left.svg") !important;
+    list-style-image: url("icons/caret-left.svg") !important;
+    background-image: url("icons/caret-left.svg") !important;
+}
+
+#forward-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/caret-right.svg") !important;
+    list-style-image: url("icons/caret-right.svg") !important;
+    background-image: url("icons/caret-right.svg") !important;
+}
+
+#reload-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/arrow-clockwise.svg") !important;
+    list-style-image: url("icons/arrow-clockwise.svg") !important;
+    background-image: url("icons/arrow-clockwise.svg") !important;
+}
+
+#stop-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/x.svg") !important;
+    list-style-image: url("icons/x.svg") !important;
+    background-image: url("icons/x.svg") !important;
+}
+
+#home-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/house.svg") !important;
+    list-style-image: url("icons/house.svg") !important;
+    background-image: url("icons/house.svg") !important;
+}
+
+/* Seitenleisten-Button (Toolbar) */
+#sidebar-button {
+    visibility: visible !important;
+}
+
+#sidebar-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    content: url("icons/sidebar.svg") !important;
+    list-style-image: url("icons/sidebar.svg") !important;
+    background-image: url("icons/sidebar.svg") !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Neuer Tab Button: In der Tab-Leiste */
+#TabsToolbar #tabs-newtab-button {
+    width: 34px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: -2.5px !important;
+    margin-bottom: 2.5px !important;
+    margin-inline: 0 !important;
+    padding: 0 !important;
+}
+
+#tabs-newtab-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    content: url("icons/plus.svg") !important;
+    list-style-image: url("icons/plus.svg") !important;
+    background-image: url("icons/plus.svg") !important;
+}
+
+/* Sidebar Icons */
+#sidebar-icon {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-header #sidebar-icon,
+#sidebar-box[sidebarcommand="bookmarks"] #sidebar-header #sidebar-icon,
+#sidebar-switcher-target[favicontype="bookmarks"] .toolbarbutton-icon,
+#sidebar-switcher-target[sidebarcommand="viewBookmarksSidebar"] .toolbarbutton-icon,
+#sidebar-switcher-target[sidebarcommand="bookmarks"] .toolbarbutton-icon,
+#sidebar-switcher-bookmarks .toolbarbutton-icon,
+.subviewbutton[shortcut="bookmarks-sidebar-shortcut"] .menu-iconic-icon,
+#bookmarks-menu-button .toolbarbutton-icon,
+#BMB_bookmarksShowSidebar .menu-iconic-icon,
+[data-sidebar-command="viewBookmarksSidebar"] .toolbarbutton-icon,
+[data-sidebar-command="bookmarks"] .toolbarbutton-icon,
+#sidebar-header #sidebar-icon {
+    content: var(--phosphor-bookmark-simple-icon) !important;
+    list-style-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-image: var(--phosphor-bookmark-simple-icon) !important;
+    -webkit-mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    mask-image: var(--phosphor-bookmark-simple-icon) !important;
+}
+
+#sidebar-box[sidebarcommand="viewHistorySidebar"] #sidebar-header #sidebar-icon,
+#sidebar-box[sidebarcommand="history"] #sidebar-header #sidebar-icon,
+#sidebar-switcher-target[favicontype="history"] .toolbarbutton-icon,
+#sidebar-switcher-target[sidebarcommand="viewHistorySidebar"] .toolbarbutton-icon,
+#sidebar-switcher-target[sidebarcommand="history"] .toolbarbutton-icon,
+#sidebar-switcher-history .toolbarbutton-icon,
+.subviewbutton[shortcut="history-sidebar-shortcut"] .menu-iconic-icon,
+[data-sidebar-command="viewHistorySidebar"] .toolbarbutton-icon,
+[data-sidebar-command="history"] .toolbarbutton-icon {
+    content: url("icons/clock.svg") !important;
+    list-style-image: url("icons/clock.svg") !important;
+    background-image: url("icons/clock.svg") !important;
+}
+
+/* Adressleiste zentrieren und Höhe anpassen */
+#urlbar-container {
+    min-height: 35px !important;
+    height: 35px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding-block: 0 !important;
+    margin-block: 0 !important;
+}
+
+#urlbar {
+    min-height: 24px !important;
+    --urlbar-height: 24px !important;
+    --urlbar-toolbar-height: 35px !important;
+}
+
+/* Favoriten / Lesezeichen-Stern */
+#star-button .toolbarbutton-icon {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    content: url("icons/bookmark-simple.svg") !important;
+    list-style-image: url("icons/bookmark-simple.svg") !important;
+    background-image: url("icons/bookmark-simple.svg") !important;
+}
+
+/* Toolbar-Buttons Styling */
+.toolbarbutton-1 {
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-width: 35px !important;
+    min-height: 35px !important;
+}
+
+/* ===== 15. Reload/Stop: 35x35px Fix ===== */
+#stop-reload-button,
+#nav-bar #stop-reload-button {
+    box-sizing: border-box !important;
+    width: 35px !important;
+    min-width: 35px !important;
+    max-width: 35px !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    max-height: 35px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#stop-reload-button:hover {
+    background-color: #EDEDED !important;
+    height: 33px !important;
+    min-height: 33px !important;
+    max-height: 33px !important;
+    margin-block: 1px !important;
+    box-sizing: border-box !important;
+}
+
+#stop-reload-button *,
+#stop-reload-button:hover *,
+#reload-button *,
+#reload-button:hover *,
+#reload-button:active *,
+#stop-reload-button:active * {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+#stop-button {
+    display: none !important;
+}
+
+#nav-bar #stop-reload-button > #reload-button {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 35px !important;
+    min-width: 35px !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    visibility: visible !important;
+}
+
+#nav-bar #stop-reload-button #reload-button .toolbarbutton-icon {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-size: contain !important;
+    transform: none !important;
+}
+
+/* ===== 16. Seitenpanel (Sidebar) - Vivaldi Style ===== */
+#sidebar-box,
+#sidebar-header,
+#sidebar,
+.sidebar-panel,
+#bookmarks-view,
+#history-panel,
+#historyTree,
+#editBookmarkPanel,
+#placesList,
+#historyTree treechildren,
+#bookmarks-view treechildren,
+#sidebar-box tree,
+#sidebar-box treechildren,
+#sidebar-search-container {
+    background-color: #f5f5f5 !important;
+    appearance: none !important;
+    -moz-appearance: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #363636 !important;
+    box-shadow: none !important;
+}
+
+#sidebar-header {
+    border-bottom: 1px solid #DBDBDB !important;
+    padding: 4px 8px !important;
+    border-radius: 0 !important;
+}
+
+#sidebar-splitter {
+    width: 1px !important;
+    min-width: 1px !important;
+    max-width: 1px !important;
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+
+/* Internal Document Styling for Sidebar (History & Bookmarks sub-documents) */
+@-moz-document url-prefix("chrome://browser/content/places/"),
+               url-prefix("chrome://browser/content/sidebar/"),
+               url-prefix("chrome://browser/content/places/historySidebar.xhtml"),
+               url-prefix("chrome://browser/content/places/bookmarksSidebar.xhtml") {
+
+    /* Such-Icon in der Sidebar-Suchleiste ausblenden */
+    .textbox-search-icon,
+    .search-box-icon,
+    image.search-box-icon,
+    #search-box image,
+    search-textbox image,
+    .search-box-button,
+    .search-button,
+    .textbox-search-sign {
+        display: none !important;
+        visibility: collapse !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Suchfeld: 28px Höhe x 220px Breite, weiß, 4px abgerundet */
+    #search-box,
+    #search-textbox,
+    search-textbox,
+    .search-box,
+    #search-box input,
+    #search-textbox input,
+    search-textbox input,
+    .textbox-input,
+    input {
+        appearance: none !important;
+        -moz-appearance: none !important;
+        background-color: #FFFFFF !important;
+        background: #FFFFFF !important;
+        border: 1px solid #DBDBDB !important;
+        border-radius: 4px !important;
+        color: #363636 !important;
+        box-shadow: none !important;
+        outline: none !important;
+        padding-inline-start: 8px !important;
+        padding-left: 8px !important;
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        width: 220px !important;
+        max-width: 220px !important;
+        box-sizing: border-box !important;
+    }
+
+    #historyTree,
+    #bookmarks-view,
+    #history-panel,
+    #sidebar-search-container,
+    window,
+    page,
+    tree,
+    treechildren {
+        background-color: #f5f5f5 !important;
+        color: #363636 !important;
+    }
+
+    /* Abstand oben am Suchfeld-Container minimieren */
+    #sidebar-search-container,
+    #sidebar-search-container > *,
+    #search-box,
+    #search-textbox,
+    search-textbox,
+    .search-box {
+        margin-top: 0 !important;
+        margin-block-start: 0 !important;
+        padding-top: 2px !important;
+        padding-block-start: 2px !important;
+    }
+}
+
+/* Hintergrund für einzelne Zeilen */
+treechildren::-moz-tree-row {
+    background-color: #f5f5f5 !important;
+}
+
+treechildren::-moz-tree-row(selected) {
+    background-color: #DBDBDB !important;
+}
+
+treechildren::-moz-tree-cell-text {
+    color: #363636 !important;
+}
+
+button#main-button span.button-background.labelled {
+    background-color: transparent !important;
+    background-image: none !important;
+    border-radius: 0 !important;
+}
+
+/* ===== 17. Content-Bereich & Sidebar-Trennlinie ===== */
+/* Inhaltsbereich als Bezugspunkt */
+#appcontent {
+    position: relative !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Die Linie sitzt exakt am linken Rand des Inhaltsbereichs */
+#appcontent::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 1px !important;
+    background-color: #dcdcdc !important;
+    pointer-events: none !important;
+    z-index: 99999 !important;
+}
+
+/* Oberen Rand des Website-Bereichs entfernen */
+#appcontent,
+#appcontent .browserStack,
+#appcontent browser,
+.browserContainer,
+#tabbrowser-tabpanels {
+    border-top: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+/* ===== 18. Einstellungsmenü nach links verschieben ===== */
+#PanelUI-menu-button {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 35px !important;
+    height: 35px !important;
+    z-index: 1000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+}
+
+#PanelUI-menu-button .toolbarbutton-icon {
+    width: 27px !important;
+    height: 27px !important;
+    list-style-image: url("icons/app-menu.svg") !important;
+    content: none !important;
+    background-image: none !important;
+    filter: none !important;
+}
+
+/* ===== 19. Firefox Split View: Exakte Tab-Höhe erzwingen ===== */
+
+#tabbrowser-tabs tab-split-view-wrapper {
+    display: flex !important;
+    flex: 0 0 max-content !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+
+    height: 35px !important;
+    min-height: 35px !important;
+    max-height: 35px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+}
+
+#tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab {
+    flex: 0 0 180px !important;
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+
+    flex-shrink: 0 !important;
+    align-self: center !important;
+    box-sizing: border-box !important;
+}
+
+#tabbrowser-tabs tab-split-view-wrapper .tab-stack {
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    flex-shrink: 0 !important;
+}
+
+#tabbrowser-tabs tab-split-view-wrapper .tab-background,
+#tabbrowser-tabs tab-split-view-wrapper .tab-content {
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+}
+
+#tabbrowser-tabs #tabs-newtab-button {
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    margin-inline-start: 1px !important;
+    margin-inline-end: 0 !important;
+}
+
+#urlbar-background,
+#urlbar[open] > #urlbar-background,
+#urlbar[breakout][breakout-extend] > #urlbar-background {
+    background-color: #FFFFFF !important;
+
+}
+#TabsToolbar,
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox,
+.tabbrowser-arrowscrollbox {
+    overflow: visible !important;
+    clip-path: none !important;
+}
+
+/* 1. Linie unten an #TabsToolbar (Obere) und #nav-bar (Untere) */
+#TabsToolbar {
+    position: relative !important;
+    box-shadow: inset 0 -1px 0 0 #b5b5b5 !important;
+}
+
+#nav-bar {
+    position: relative !important;
+    box-shadow: inset 0 -1px 0 0 #dcdcdc !important;
+}
+
+/* 2. Linie am unteren Rand jedes inaktiven Tabs */
+.tabbrowser-tab:not([selected]) {
+    position: relative !important;
+}
+
+.tabbrowser-tab:not([selected])::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 1px !important;
+    background-color: #b5b5b5 !important;
+    pointer-events: none !important;
+    z-index: 2 !important;
+}
+
+/* 3. Aktiver Tab hat unten keine Linie */
+.tabbrowser-tab[selected] {
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+    box-shadow: 0 1px 0 0 #f5f5f5 !important;
+}
+
+/* Schließen-Button standardmäßig ausblenden */
+.tabbrowser-tab .tab-close-button {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Schließen-Button beim Hover über den Tab anzeigen */
+.tabbrowser-tab:hover .tab-close-button {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* ===== 20. Lesezeichen-Sidebar: Header Icon & Liste (Phosphor Light - Data URI & Masking) ===== */
+
+/* 1. Header-Icon der Seitenleiste */
+#sidebar-box #sidebar-header #sidebar-icon,
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand="bookmarks"] #sidebar-icon,
+#sidebar-header #sidebar-icon,
+#sidebar-icon {
+    display: inline-block !important;
+    content: var(--phosphor-bookmark-simple-icon) !important;
+    list-style-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-image: var(--phosphor-bookmark-simple-icon) !important;
+    -webkit-mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    width: var(--sidebar-icon-size, 20px) !important;
+    height: var(--sidebar-icon-size, 20px) !important;
+}
+
+/* 2. Einzelne Einträge in der Baumansicht (inkl. Zeilen height für größere Icons) */
+#bookmarks-view treechildren::-moz-tree-row,
+#placesList treechildren::-moz-tree-row,
+#historyTree treechildren::-moz-tree-row {
+    height: var(--sidebar-tree-row-height, 27px) !important;
+    min-height: var(--sidebar-tree-row-height, 27px) !important;
+}
+
+#bookmarks-view treechildren::-moz-tree-image,
+#bookmarks-view treechildren::-moz-tree-image(leaf),
+#placesList treechildren::-moz-tree-image(leaf),
+#historyTree treechildren::-moz-tree-image,
+.sidebar-placesTreevalue {
+    content: var(--phosphor-bookmark-simple-icon) !important;
+    list-style-image: var(--phosphor-bookmark-simple-icon) !important;
+    -moz-image-region: auto !important;
+    width: var(--sidebar-icon-size, 20px) !important;
+    height: var(--sidebar-icon-size, 20px) !important;
+    min-width: var(--sidebar-icon-size, 20px) !important;
+    min-height: var(--sidebar-icon-size, 20px) !important;
+    opacity: 1 !important;
+    fill-opacity: 1 !important;
+}
+
+/* 3. Ordner-Icons in der Baumsicht skalieren */
+#bookmarks-view treechildren::-moz-tree-image(container),
+#placesList treechildren::-moz-tree-image(container),
+#historyTree treechildren::-moz-tree-image(container) {
+    width: var(--sidebar-icon-size, 20px) !important;
+    height: var(--sidebar-icon-size, 20px) !important;
+    content: unset !important;
+    list-style-image: initial !important;
+    -moz-image-region: initial !important;
+}
+
+/* 4. Ausfallsicherer Ansatz für das Sidebar-Header-Icon (Pseudo-Element) */
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand="bookmarks"] #sidebar-icon,
+#sidebar-box[sidebarcommand="bookmarksSidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand*="bookmark"] #sidebar-icon,
+#sidebar-header #sidebar-icon {
+    display: none !important;
+}
+
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand="bookmarks"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand="bookmarksSidebar"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand*="bookmark"] #sidebar-switcher-target::before,
+#sidebar-switcher-target::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: var(--sidebar-icon-size, 20px) !important;
+    height: var(--sidebar-icon-size, 20px) !important;
+    margin-inline-end: 8px !important;
+    background-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    vertical-align: middle !important;
+}
+
+/* 5. Globaler Attribut-Selektor: Tauscht jede Firefox-interne Bookmark-/Star-Grafik direkt aus */
+image[src*="bookmark"]:not(.tab-icon-image),
+image[src*="star"]:not(.tab-icon-image),
+img[src*="bookmark"]:not(.tab-icon-image),
+img[src*="star"]:not(.tab-icon-image),
+[src*="bookmark-hollow.svg"]:not(.tab-icon-image),
+[src*="bookmark.svg"]:not(.tab-icon-image),
+[src*="star.svg"]:not(.tab-icon-image) {
+    content: var(--phosphor-bookmark-simple-icon) !important;
+    list-style-image: var(--phosphor-bookmark-simple-icon) !important;
+    background-image: var(--phosphor-bookmark-simple-icon) !important;
+    -webkit-mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    mask-image: var(--phosphor-bookmark-simple-icon) !important;
+    width: var(--sidebar-icon-size, 20px) !important;
+    height: var(--sidebar-icon-size, 20px) !important;
+    opacity: 1 !important;
+    fill-opacity: 1 !important;
+}
+
+/* ===== 21. History-Sidebar: Header Icon & Attribut-Selektor (Phosphor Clock) ===== */
+#sidebar-box[sidebarcommand="viewHistorySidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand="history"] #sidebar-icon,
+#sidebar-box[sidebarcommand="historySidebar"] #sidebar-icon,
+#sidebar-box[sidebarcommand*="history"] #sidebar-icon {
+    display: none !important;
+}
+
+#sidebar-box[sidebarcommand="viewHistorySidebar"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand="history"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand="historySidebar"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand*="history"] #sidebar-switcher-target::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: var(--sidebar-icon-size, 20px) !important;
+    height: var(--sidebar-icon-size, 20px) !important;
+    margin-inline-end: 8px !important;
+    background-image: var(--phosphor-clock-icon) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    vertical-align: middle !important;
+}
+
+image[src*="history"]:not(.tab-icon-image),
+img[src*="history"]:not(.tab-icon-image),
+[src*="history.svg"]:not(.tab-icon-image),
+[src*="clock.svg"]:not(.tab-icon-image) {
+    content: var(--phosphor-clock-icon) !important;
+    list-style-image: var(--phosphor-clock-icon) !important;
+    background-image: var(--phosphor-clock-icon) !important;
+    -webkit-mask-image: var(--phosphor-clock-icon) !important;
+    mask-image: var(--phosphor-clock-icon) !important;
+    width: var(--sidebar-icon-size, 20px) !important;
+    height: var(--sidebar-icon-size, 20px) !important;
+    opacity: 1 !important;
+    fill-opacity: 1 !important;
+    image-rendering: -webkit-optimize-contrast !important;
+}
+
+/* Text im History-Panel & Header nicht fett darstellen */
+#sidebar-box[sidebarcommand*="history"] *,
+#sidebar-box[sidebarcommand*="history"] #sidebar-header *,
+#sidebar-box[sidebarcommand*="history"] #sidebar-title,
+#sidebar-box[sidebarcommand*="history"] #sidebar-switcher-target,
+#sidebar-header *,
+#history-panel,
+#historyTree,
+#historyTree treechildren::-moz-tree-cell-text,
+#historyTree treechildren {
+    font-weight: normal !important;
+    font-weight: 400 !important;
+}
+
+/* Linke obere und untere Ecke des Browserbereichs eckig erzwingen */
+#browser,
+#browser::before,
+#appcontent,
+.browserContainer,
+.browserStack,
+#tabbrowser-tabpanels {
+    border-radius: 0 !important;
+    clip-path: none !important;
+    overflow: visible !important;
+}
+
+/* Permanente Trennlinie ebenfalls eckig */
+#browser::before {
+    border-radius: 0 !important;
+}
+
+/* ===== 22. Sidepanel: Hintergrund überall #f5f5f5 ===== */
+#sidebar-box,
+#sidebar-header,
+#sidebar-switcher-target,
+#sidebar-content,
+.sidebar-panel {
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+}
+
+/* ===== 23. Synced Tabs (Devices) Icon Override ===== */
+#sidebar-box[sidebarcommand="synced-tabs"] #sidebar-icon,
+#sidebar-box[sidebarcommand*="synced"] #sidebar-icon {
+    display: none !important;
+}
+
+#sidebar-box[sidebarcommand="synced-tabs"] #sidebar-switcher-target::before,
+#sidebar-box[sidebarcommand*="synced"] #sidebar-switcher-target::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin-inline-end: 8px !important;
+    background-image: var(--phosphor-devices-icon) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    vertical-align: middle !important;
+}
+
+image[src*="device"]:not(.tab-icon-image),
+image[src*="synced"]:not(.tab-icon-image),
+[src*="device.svg"]:not(.tab-icon-image),
+[src*="synced-tabs.svg"]:not(.tab-icon-image) {
+    content: var(--phosphor-devices-icon) !important;
+    list-style-image: var(--phosphor-devices-icon) !important;
+    background-image: var(--phosphor-devices-icon) !important;
+    mask-image: var(--phosphor-devices-icon) !important;
+    -webkit-mask-image: var(--phosphor-devices-icon) !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* ===== 22. AI / Sparkle / Highlights Icon Override (Circuitry) ===== */
+image[src*="sparkle"]:not(.tab-icon-image),
+image[src*="ai-"]:not(.tab-icon-image),
+image[src*="highlights"]:not(.tab-icon-image),
+[src*="sparkle.svg"]:not(.tab-icon-image),
+[src*="ai.svg"]:not(.tab-icon-image),
+[src*="highlights.svg"]:not(.tab-icon-image),
+.sidebar-panel[src*="ai"],
+.sidebar-panel[src*="highlights"] {
+    content: var(--phosphor-circuitry-icon) !important;
+    list-style-image: var(--phosphor-circuitry-icon) !important;
+    background-image: var(--phosphor-circuitry-icon) !important;
+    mask-image: var(--phosphor-circuitry-icon) !important;
+    -webkit-mask-image: var(--phosphor-circuitry-icon) !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* Sidebar Switcher Override for Highlights */
+#sidebar-box[sidebarcommand*="highlights"] #sidebar-icon {
+    display: none !important;
+}
+
+#sidebar-box[sidebarcommand*="highlights"] #sidebar-switcher-target::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin-inline-end: 8px !important;
+    background-image: var(--phosphor-circuitry-icon) !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    vertical-align: middle !important;
+}
+
+#sidebar-box,
+#sidebar-box *,
+#sidebar,
+#sidebar-header,
+#sidebar-panel,
+#sidebar-browser,
+#sidebar-box browser,
+#bookmarks-view,
+#history-panel,
+.sidebar-panel,
+#sidebar-search-container,
+#historyTree,
+#historyTree treechildren,
+#bookmarks-view treechildren {
+    background: #f5f5f5 !important;
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+    --sidebar-background-color: #f5f5f5 !important;
+    --lwt-sidebar-background-color: #f5f5f5 !important;
+}
+
+/* ===== 23. Linke Sidebar-Symbolleiste ===== */
+#sidebar-main,
+#sidebar-main *,
+#sidebar-tools,
+#sidebar-tools * {
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+}
+
+/* ===== 24. Hintergrund der Sidebar-Symbolleiste ===== */
+.buttons-wrapper {
+    background-color: #f5f5f5 !important;
+    background-image: none !important;
+}
+/* ===== 25. Bottom Button Panel ===== */
+#main-window::after {
+    content: "" !important;
+    display: block !important;
+
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    height: 28px !important;
+    box-sizing: border-box !important;
+
+    background-color: #f5f5f5 !important;
+    border-top: 1px solid #DBDBDB !important;
+
+    /* ganz nach hinten: nichts kann mehr darunter verschwinden */
+    z-index: -1 !important;
+    pointer-events: none !important;
+}
+
+/* Platz für das Bottom Panel reservieren (28px), damit es keinen Inhalt überdeckt */
+#browser {
+    margin-bottom: 28px !important;
+}
+
+/* ===== 26. Link-Anzeige (Statuspanel) IM Bottom Panel ===== */
+/* Panel: 28px hoch, davon 1px border-top -> 27px Innenfläche */
+#statuspanel {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 28px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    transform: none !important;
+    translate: none !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    z-index: 2147483647 !important;
+    pointer-events: none !important;
+}
+
+#statuspanel-label {
+    display: block !important;
+    box-sizing: border-box !important;
+
+    /* 1px oben für die Panel-Linie, Text in den restlichen 27px zentriert */
+    height: 28px !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 1px 8px 0 8px !important;
+    line-height: 27px !important;
+
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    color: #363636 !important;
+    font-size: 12px !important;
+    text-shadow: none !important;
+}
+
+/* ===== 27. Tab-Ladeanimation entfernen ===== */
+.tab-throbber,
+.tab-throbber::before,
+.tab-loading-burst,
+.tab-loading-burst::before,
+.tabbrowser-tab[busy] .tab-throbber,
+.tab-icon-stack[busy] .tab-throbber,
+.tab-icon-stack[progress] .tab-throbber {
+    display: none !important;
+    animation: none !important;
+    background-image: none !important;
+    opacity: 0 !important;
+}
+
+/* ===== 28. Favicon-Platz fest reservieren (kein Text-Versatz beim Laden) ===== */
+/* Firefox blendet das Icon aus (display: none), solange kein Favicon bekannt ist
+   oder die Seite lädt. Dadurch springt der Tab-Text nach links/rechts.
+   Der Icon-Platz bleibt deshalb immer da, der Platzhalter ist unsichtbar. */
+.tabbrowser-tab:not([pinned]) .tab-icon-image {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+}
+
+/* Platzhalter: unsichtbar, hält nur den Platz frei, bis das echte Favicon da ist */
+.tabbrowser-tab:not([pinned]) .tab-icon-image:not([src]),
+.tabbrowser-tab:not([pinned]) .tab-icon-image[src=""] {
+    visibility: hidden !important;
+    opacity: 0 !important;
+
+    list-style-image: none !important;
+    background: none !important;
+    background-image: none !important;
+    content: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+/* Kleines "leere Seite"-Symbol, das Firefox beim Laden über das Favicon legt */
+.tab-icon-pending,
+.tab-icon-pending[pendingicon] {
+    display: none !important;
+    visibility: hidden !important;
+    list-style-image: none !important;
+}
+
+/* ===== 29. Eigenes Lade-Rädchen anstelle des Favicons ===== */
+@keyframes tab-spinner-rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* Favicon während des Ladens ausblenden (Platz bleibt erhalten) */
+.tabbrowser-tab:is([busy], [progress]) .tab-icon-image {
+    visibility: hidden !important;
+}
+
+/* Firefox-eigene Platzhalter-Icons (leere Seite, Verbindungs-Symbol) nie anzeigen */
+.tab-icon-image[src*="defaultFavicon"],
+.tab-icon-image[src*="page-portrait"],
+.tab-icon-image[src*="connecting"],
+.tab-icon-image[src*="loading"] {
+    visibility: hidden !important;
+}
+
+/* Rädchen: gleiche Größe und Stelle wie das Favicon */
+.tab-icon-stack {
+    position: relative !important;
+}
+
+.tabbrowser-tab:is([busy], [progress]) .tab-icon-stack::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: auto !important;
+
+    width: 14px !important;
+    height: 14px !important;
+    box-sizing: border-box !important;
+
+    border: 2px solid rgba(54, 54, 54, 0.2) !important;
+    border-top-color: #363636 !important;
+    border-radius: 50% !important;
+
+    animation: tab-spinner-rotate 0.8s linear infinite !important;
+    pointer-events: none !important;
+}
+
+/* Weitere Lade-/Platzhalter-Elemente im Icon-Bereich ausblenden (nur das Favicon und das Rädchen bleiben) */
+.tab-icon-stack > .tab-throbber,
+.tab-icon-stack > .tab-loading-burst,
+.tab-icon-stack > .tab-icon-pending,
+.tab-icon-stack > .tab-icon-overlay:not([soundplaying]):not([muted]):not([pictureinpicture]):not([activemedia-blocked]) {
+    display: none !important;
+}
+
+/* ===== Sidebar-Launcher: Hover/Klick/Aktiv füllen die ganze Fläche, kein Rand ===== */
+.actions-list {
+    align-items: stretch !important;
+    padding-block-start: var(--sidebar-item-padding, 5px) !important;
+}
+.actions-list > moz-button:not(.tools-overflow) {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    /* Abstand liegt im inneren Button, damit dessen Hintergrund ihn mit ausfüllt */
+    --button-outer-padding-block: var(--sidebar-item-padding, 5px) !important;
+    --button-outer-padding-block-start: var(--sidebar-item-padding, 5px) !important;
+    --button-outer-padding-block-end: var(--sidebar-item-padding, 5px) !important;
+
+    /* Farben der Vollflächen-Markierung (aus deinen Custom-Variablen) */
+    --sidebar-hover-bg: var(--custom-hover-bg, #EDEDED);
+    --sidebar-active-bg: var(--custom-border-color, #DBDBDB);
+    --sidebar-selected-bg: var(--custom-border-color, #DBDBDB);
+    --sidebar-selected-edge: #8588d5;
+
+    /* Icon-Quadrat: kein Rand, kein Fokusrahmen */
+    --button-border: none !important;
+    --focus-outline: none !important;
+
+    /* Icon-Quadrat: nie eine eigene Hintergrundfarbe (Typ icon, ghost, toolbar) */
+    --button-background-color: transparent !important;
+    --button-background-color-hover: transparent !important;
+    --button-background-color-active: transparent !important;
+    --button-background-color-selected: transparent !important;
+    --button-background-color-ghost: transparent !important;
+    --button-background-color-ghost-hover: transparent !important;
+    --button-background-color-ghost-active: transparent !important;
+    --button-background-color-ghost-selected: transparent !important;
+    --button-background-color-toolbar: transparent !important;
+    --button-background-color-toolbar-hover: transparent !important;
+    --button-background-color-toolbar-active: transparent !important;
+    --button-background-color-toolbar-selected: transparent !important;
+}
+
+/* Icon-Quadrat: nie Hintergrundfarbe, Rand oder Fokusrahmen (gilt für ghost UND icon).
+   Bewusst nur background-color, damit das Icon-Hintergrundbild bleibt. */
+.actions-list > moz-button:not(.tools-overflow)::part(button) {
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Den inneren Button einfärben (volle Fläche) */
+button#main-button[aria-selected="true"] {
+    background-color: var(--sidebar-selected-bg, transparent) !important;
+}
+button#main-button:hover {
+    background-color: var(--sidebar-hover-bg, transparent) !important;
+}
+button#main-button:hover:active {
+    background-color: var(--sidebar-active-bg, transparent) !important;
+}
+/* Dunkelgrauer Streifen links am aktiven Button */
+button#main-button[aria-selected="true"] {
+    box-shadow: inset 2px 0 0 0 var(--sidebar-selected-edge, transparent) !important;
+}
